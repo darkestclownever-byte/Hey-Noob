@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand palette -->
+    <color name="brand_primary">#8C46FF</color>
+    <color name="brand_primary_dark">#5E21D0</color>
+    <color name="brand_primary_glow">#B273FF</color>
+    <color name="brand_accent">#FF2A85</color>
+    <color name="brand_accent_dark">#C90058</color>
+    <color name="brand_accent_glow">#FF66B2</color>
+    <color name="brand_secondary">#00F0FF</color>
+    <color name="brand_secondary_dark">#009BB0</color>
+    <color name="brand_gold">#FFD700</color>
+    <color name="brand_gold_dark">#D4A000</color>
+    <color name="brand_gold_glow">#FFE866</color>
+    <color name="brand_emerald">#00F5D4</color>
+
+    <!-- Surface -->
+    <color name="bg_void">#0A0813</color>
+    <color name="bg_void_gradient_start">#1D1338</color>
+    <color name="bg_void_gradient_end">#08060F</color>
+    <color name="bg_panel">#1D1733</color>
+    <color name="bg_panel_alt">#282046</color>
+    <color name="bg_panel_glass">#D91C1530</color>
+    <color name="bg_card_highlight">#362B5D</color>
+    <color name="divider">#3D3363</color>
+
+    <!-- Text -->
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#C5BDED</color>
+    <color name="text_disabled">#71689C</color>
+    <color name="text_inverse">#0D0818</color>
+    <color name="text_gold">#FFF275</color>
+
+    <!-- Status -->
+    <color name="status_success">#10B981</color>
+    <color name="status_warn">#F59E0B</color>
+    <color name="status_error">#FF3B30</color>
+    <color name="status_warning">#F59E0B</color>
+    <color name="status_info">#00F0FF</color>
+
+    <!-- Gameplay -->
+    <color name="player_body">#FFD000</color>
+    <color name="player_outline">#1A122B</color>
+    <color name="trap_spike">#FF2A4B</color>
+    <color name="trap_spike_outline">#660012</color>
+    <color name="fake_exit">#D000FF</color>
+    <color name="real_exit">#FFD700</color>
+    <color name="checkpoint">#10B981</color>
+
+    <!-- Overlays -->
+    <color name="overlay_scrim">#CC06040C</color>
+    <color name="overlay_dim">#80000000</color>
+    <color name="ripple">#40FFFFFF</color>
+
+    <!-- Rarities -->
+    <color name="rarity_common">#A8B2C1</color>
+    <color name="rarity_rare">#00E5FF</color>
+    <color name="rarity_epic">#B537FF</color>
+    <color name="rarity_legendary">#FFB700</color>
+
+    <!-- Stat / achievement icon chips -->
+    <color name="stat_flag">#8C46FF</color>
+    <color name="stat_skull">#FF2A85</color>
+    <color name="stat_coin">#FFD700</color>
+    <color name="stat_globe">#10B981</color>
+    <color name="stat_clock">#00F0FF</color>
+    <color name="stat_jump">#00F0FF</color>
+    <color name="stat_dash">#FF9F1C</color>
+    <color name="stat_exit">#FF3B30</color>
+    <color name="stat_trap">#B537FF</color>
+</resources>

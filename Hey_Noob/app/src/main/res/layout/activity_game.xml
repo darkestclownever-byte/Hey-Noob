@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/gameRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_void">
+
+    <!-- The GLES game surface is added programmatically as the first child. -->
+
+    <TextView
+        android:id="@+id/bossBanner"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="68dp"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="3dp"
+        android:background="@drawable/level_boss_bg"
+        android:text="\u2694 BOSS LEVEL \u2694"
+        android:textColor="#2B1B00"
+        android:textStyle="bold"
+        android:textSize="12sp"
+        android:letterSpacing="0.08"
+        android:visibility="gone" />
+
+    <!-- Top HUD -->
+    <LinearLayout
+        android:id="@+id/hud"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="28dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="6dp"
+        android:background="@drawable/hud_pill_bg">
+
+        <TextView
+            android:id="@+id/hudLevel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/text_primary"
+            android:textStyle="bold"
+            android:textSize="15sp"
+            tools:text="Level 1" />
+
+        <TextView
+            android:id="@+id/hudTime"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="18dp"
+            android:textColor="@color/brand_secondary"
+            android:textSize="15sp"
+            tools:text="00:00" />
+
+        <TextView
+            android:id="@+id/hudDeaths"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="18dp"
+            android:textColor="@color/status_error"
+            android:textStyle="bold"
+            android:textSize="15sp"
+            tools:text="☠ 0" />
+
+        <TextView
+            android:id="@+id/hudCoins"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="18dp"
+            android:textColor="@color/brand_secondary"
+            android:textStyle="bold"
+            android:textSize="15sp"
+            tools:text="0" />
+    </LinearLayout>
+
+    <ImageButton
+        android:id="@+id/btnPause"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="24dp"
+        android:layout_marginEnd="16dp"
+        android:background="@drawable/ctrl_button_bg"
+        android:src="@android:drawable/ic_media_pause"
+        android:contentDescription="@string/cd_pause" />
+
+    <!-- Left / Right (bottom-left) -->
+    <Button
+        android:id="@+id/btnLeft"
+        android:layout_width="72dp"
+        android:layout_height="72dp"
+        android:layout_gravity="bottom|start"
+        android:layout_marginStart="20dp"
+        android:layout_marginBottom="36dp"
+        android:background="@drawable/ctrl_button_bg"
+        android:text="◄"
+        android:textColor="@color/text_primary"
+        android:textSize="26sp" />
+
+    <Button
+        android:id="@+id/btnRight"
+        android:layout_width="72dp"
+        android:layout_height="72dp"
+        android:layout_gravity="bottom|start"
+        android:layout_marginStart="104dp"
+        android:layout_marginBottom="36dp"
+        android:background="@drawable/ctrl_button_bg"
+        android:text="►"
+        android:textColor="@color/text_primary"
+        android:textSize="26sp" />
+
+    <!-- Dash / Jump (bottom-right) -->
+    <Button
+        android:id="@+id/btnDash"
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:layout_gravity="bottom|end"
+        android:layout_marginEnd="104dp"
+        android:layout_marginBottom="40dp"
+        android:background="@drawable/ctrl_button_bg"
+        android:text="⚡"
+        android:textColor="@color/text_primary"
+        android:textSize="22sp" />
+
+    <Button
+        android:id="@+id/btnJump"
+        android:layout_width="84dp"
+        android:layout_height="84dp"
+        android:layout_gravity="bottom|end"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="30dp"
+        android:background="@drawable/ctrl_jump_bg"
+        android:text="⤒"
+        android:textColor="@color/text_primary"
+        android:textSize="30sp" />
+
+</FrameLayout>

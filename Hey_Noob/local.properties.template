@@ -1,0 +1,5 @@
+# Copy this file to local.properties and adjust paths for your machine.
+# local.properties must NOT be committed to source control.
+sdk.dir=C\:\\Users\\karti\\AppData\\Local\\Android\\Sdk
+ndk.dir=C\:\\Users\\karti\\AppData\\Local\\Android\\Sdk\\ndk\\26.1.10909125
+cmake.dir=C\:\\Users\\karti\\AppData\\Local\\Android\\Sdk\\cmake\\3.22.1

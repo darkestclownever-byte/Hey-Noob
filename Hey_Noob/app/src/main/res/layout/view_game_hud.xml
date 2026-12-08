@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="@dimen/spacing_m"
+        android:gravity="center_vertical"
+        android:background="@drawable/hud_pill_bg">
+
+        <TextView
+            android:id="@+id/hudLevel"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/text_subtitle"
+            android:textStyle="bold"
+            tools:text="Level 42" />
+
+        <TextView
+            android:id="@+id/hudTime"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/spacing_m"
+            android:textColor="@color/brand_secondary"
+            android:textSize="@dimen/text_subtitle"
+            android:textStyle="bold"
+            tools:text="00:42" />
+
+        <TextView
+            android:id="@+id/hudDeaths"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/spacing_m"
+            android:drawableStart="@drawable/ic_skull"
+            android:drawablePadding="@dimen/spacing_xs"
+            android:textColor="@color/status_error"
+            android:textSize="@dimen/text_subtitle"
+            android:textStyle="bold"
+            tools:text="12" />
+
+        <TextView
+            android:id="@+id/hudCoins"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/spacing_m"
+            android:drawableStart="@drawable/ic_coin"
+            android:drawablePadding="@dimen/spacing_xs"
+            android:textColor="@color/brand_gold"
+            android:textSize="@dimen/text_subtitle"
+            android:textStyle="bold"
+            tools:text="7" />
+
+        <ImageButton
+            android:id="@+id/hudPause"
+            android:layout_width="@dimen/touch_min"
+            android:layout_height="@dimen/touch_min"
+            android:background="@drawable/ctrl_button_bg"
+            android:src="@drawable/ic_close"
+            android:contentDescription="@string/cd_pause" />
+
+    </LinearLayout>
+</merge>

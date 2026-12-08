@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "415003410558",
+    "project_id": "hey--noob",
+    "storage_bucket": "hey--noob.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:415003410558:android:3d9df7420b190bd346182f",
+        "android_client_info": {
+          "package_name": "com.ultrahacker.heynoob"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "415003410558-0dnfprrcmemfanhggroeb0kk7adnlfiv.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.ultrahacker.heynoob",
+            "certificate_hash": "4d2df7ddac12822ba336aa72f4bd24e8d8c50e0d"
+          }
+        },
+        {
+          "client_id": "415003410558-8m6d2le3duq05ec4k9oilkpidp5516pl.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC0NYsGJhN96Y_G7ILOh9CRBp-XSMtNO_w"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "415003410558-8m6d2le3duq05ec4k9oilkpidp5516pl.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

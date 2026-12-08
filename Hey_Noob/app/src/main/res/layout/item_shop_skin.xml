@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/spacing_s"
+    app:cardBackgroundColor="@color/bg_panel"
+    app:cardCornerRadius="@dimen/radius_l"
+    app:cardElevation="4dp"
+    app:strokeWidth="1.5dp"
+    app:strokeColor="@color/divider">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:padding="@dimen/spacing_m">
+
+        <FrameLayout
+            android:layout_width="52dp"
+            android:layout_height="52dp">
+
+            <View
+                android:id="@+id/skinIconChip"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:background="@drawable/bg_item_chip_square"
+                android:alpha="0.25" />
+
+            <com.ultrahacker.heynoob.ui.shop.ShopPreviewView
+                android:id="@+id/skinPreview"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_gravity="center" />
+
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/spacing_m"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/skinName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/text_primary"
+                android:textSize="@dimen/text_subtitle"
+                android:textStyle="bold"
+                tools:text="Golden Noob" />
+
+            <TextView
+                android:id="@+id/skinDesc"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/text_secondary"
+                android:textSize="@dimen/text_caption"
+                tools:text="Shiny. Doesn't help you jump better." />
+
+            <TextView
+                android:id="@+id/skinRarity"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="@dimen/text_caption"
+                android:textStyle="bold"
+                android:letterSpacing="0.05"
+                android:layout_marginTop="2dp"
+                tools:text="RARE"
+                tools:textColor="@color/brand_secondary" />
+
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/skinAction"
+            style="@style/Widget.HeyNoob.Button"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minWidth="0dp"
+            android:paddingStart="@dimen/spacing_m"
+            android:paddingEnd="@dimen/spacing_m"
+            android:textSize="@dimen/text_body"
+            tools:text="7,500 🪙" />
+
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

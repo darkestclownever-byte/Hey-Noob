@@ -1,0 +1,45 @@
+# Gradle
+.gradle/
+build/
+local.properties
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+*.iws
+*.ipr
+captures/
+
+# NDK
+app/.cxx/
+app/build/intermediates/cxx/
+*.o
+*.obj
+
+# Distributable packs (regenerate with scripts/pack_levels.py)
+dist/
+
+# Generated
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+gen/
+out/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Keystores (never commit)
+*.jks
+*.keystore
+keystore.properties
+
+# Local secrets
+secrets.properties
+local.properties

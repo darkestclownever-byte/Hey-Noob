@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Hey! Noob</string>
+    <string name="app_tagline">A puzzle-platformer that likes to lie.</string>
+
+    <string-array name="splash_taunts">
+        <item>Loading trust issues…</item>
+        <item>Counting your future deaths…</item>
+        <item>Hiding the real exit…</item>
+        <item>Sharpening the spikes…</item>
+        <item>The coins are lying already.</item>
+        <item>Preparing something unfair-feeling but fair.</item>
+        <item>Rehearsing the fake bridge…</item>
+        <item>Warming up the trapdoors…</item>
+    </string-array>
+
+    <!-- Main Menu -->
+    <string name="menu_play">Play</string>
+    <string name="menu_continue">Continue</string>
+    <string name="menu_settings">Settings</string>
+    <string name="action_back">Back</string>
+    <string name="menu_achievements">Achievements</string>
+    <string name="menu_stats">Stats</string>
+    <string name="stats_banner">Keep pushing your limits — every run makes you better.</string>
+    <string name="menu_leaderboards">Leaderboards</string>
+    <string name="menu_challenges">Challenges</string>
+    <string name="menu_events">Events</string>
+    <string name="events_empty">No events running right now -- check back soon.</string>
+    <string name="events_ends_fmt">Ends %1$s</string>
+    <string name="events_ended">Ended</string>
+    <string name="events_claim_fmt">Claim 🪙%1$d</string>
+    <string name="events_claim_cosmetic">Claim Reward</string>
+    <string name="events_claimed">Claimed</string>
+
+    <string name="watch_ad_double_fmt">Watch Ad for +🪙%1$d</string>
+    <string name="watch_ad_bonus_spin">Watch Ad for Bonus Coins</string>
+    <string name="watch_ad_free_coins">Watch Ad</string>
+    <string name="watch_ad_coins_granted_fmt">+%1$d coins!</string>
+    <string name="watch_ad_extra_life">Watch Ad (+1 Life)</string>
+    <string name="watch_ad_not_ready">Ad not ready yet, try again in a moment.</string>
+    <string name="challenge_daily_header">DAILY CHALLENGE</string>
+    <string name="challenge_weekly_header">WEEKLY CHALLENGE</string>
+    <string name="challenge_progress_fmt">%1$d / %2$d</string>
+    <string name="challenge_claim_fmt">Claim 🪙%1$d</string>
+    <string name="challenge_claimed">Claimed</string>
+    <string name="challenge_in_progress">In Progress</string>
+    <string name="leaderboard_tab_global">Global</string>
+    <string name="leaderboard_tab_level">This Level</string>
+    <string name="leaderboard_fastest">Fastest</string>
+    <string name="leaderboard_lowest_deaths">Lowest Deaths</string>
+    <string name="leaderboard_showing_level">Showing: Level %1$d</string>
+    <string name="leaderboard_empty">No scores yet — be the first.</string>
+    <string name="leaderboard_tab_friends">Friends</string>
+    <string name="leaderboard_friends_empty">No friends yet — add one below to start a friends leaderboard.</string>
+    <string name="leaderboard_rival_ahead_fmt">%1$s is %2$d level(s) ahead — catch up!</string>
+    <string name="leaderboard_rival_you_lead">You\'re in the lead! 🏆</string>
+    <string name="leaderboard_your_rank">Your Rank</string>
+    <string name="friends_title">Friends</string>
+    <string name="friends_your_code">Your code — share it with friends</string>
+    <string name="friends_add_by_code">Add a friend by code</string>
+    <string name="friends_code_hint">e.g. 7K4PXQ8A</string>
+    <string name="friends_code_loading">Loading…</string>
+    <string name="friends_code_error_tap_retry">Couldn\'t load — tap to retry</string>
+    <string name="friends_send">Send</string>
+    <string name="friends_pending_requests">Pending requests</string>
+    <string name="friends_request_sent">Request sent!</string>
+    <string name="friends_share_text_fmt">Add me on Hey! Noob! My friend code is %1$s</string>
+    <string name="action_close">Close</string>
+    <string name="menu_download">Downloads</string>
+    <string name="menu_shop">Shop</string>
+    <string name="shop_skins_header">Skins</string>
+    <string name="shop_themes_header">Themes</string>
+    <string name="shop_hats_header">Hats</string>
+    <string name="shop_trails_header">Trails</string>
+    <string name="shop_tab_skins">Skins</string>
+    <string name="shop_tab_hats">Hats</string>
+    <string name="shop_tab_themes">Themes</string>
+    <string name="shop_tab_trails">Trails</string>
+    <string name="shop_vip_pitch">Go VIP: 2× coins from gameplay</string>
+    <string name="shop_vip_monthly">Monthly</string>
+    <string name="shop_vip_yearly">Yearly</string>
+    <string name="shop_vip_active">⭐ VIP Active — 2× coins</string>
+    <string name="shop_remove_ads_pitch">Remove Ads — no more interstitials</string>
+    <string name="shop_remove_ads_buy">Buy</string>
+    <string name="shop_remove_ads_active">✅ Ads Removed</string>
+    <string name="daily_reward_title">Daily Reward</string>
+    <string name="daily_reward_later">Later</string>
+    <string name="daily_reward_subtitle_fmt">Day %1$d of your streak</string>
+    <string name="daily_reward_claim_fmt">Claim +%1$d</string>
+    <string name="daily_reward_countdown_fmt">Next reward in %1$s</string>
+    <string name="lucky_spin_countdown_fmt">Next spin in %1$s</string>
+    <string name="lucky_spin_title">Lucky Spin</string>
+    <string name="lucky_spin_button">SPIN</string>
+    <string name="lucky_spin_subtitle_ready">One free spin a day</string>
+    <string name="lucky_spin_subtitle_used">Come back tomorrow for another spin</string>
+    <string name="lucky_spin_result_coins_fmt">You won %1$d coins!</string>
+    <string name="lucky_spin_result_cosmetic_fmt">You won a %1$s!</string>
+    <string name="shop_equip">Equip</string>
+    <string name="shop_equipped">Equipped</string>
+    <string name="shop_coins_small">+500</string>
+    <string name="shop_coins_medium">+1200</string>
+    <string name="shop_coins_large">+3000</string>
+    <string name="shop_coin_packs_header">Coin Packs</string>
+    <string name="shop_free_coins_label">Free Coins</string>
+    <string name="shop_buy">Buy</string>
+    <string name="shop_best_value">Best Value</string>
+    <string name="shop_cosmetic_note">Cosmetic items don\'t affect gameplay.</string>
+    <string name="shop_purchase_failed">Purchase unavailable right now.</string>
+    <string name="shop_not_enough_coins">Not enough coins.</string>
+    <string name="menu_quit">Quit</string>
+    <string name="menu_profile">Profile</string>
+
+    <!-- Auth -->
+    <string name="auth_login_heading">Log in to continue</string>
+    <string name="auth_signup_heading">Create your account</string>
+    <string name="auth_name_hint">Display name</string>
+    <string name="auth_email_hint">Email</string>
+    <string name="auth_password_hint">Password</string>
+    <string name="auth_login">Log In</string>
+    <string name="auth_signup">Sign Up</string>
+    <string name="auth_forgot">Forgot password?</string>
+    <string name="auth_or">— or —</string>
+    <string name="auth_google">Continue with Google</string>
+    <string name="auth_switch_to_signup">New here? Create an account</string>
+    <string name="auth_switch_to_login">Already have an account? Log in</string>
+
+    <!-- Profile / Dashboard -->
+    <string name="profile_title">Profile</string>
+    <string name="profile_guest">Player</string>
+    <string name="profile_playstyle">You play like</string>
+    <string name="profile_logout">Log Out</string>
+    <string name="profile_logout_confirm">Log out of this account?</string>
+    <string name="profile_player_code_label">Player Code:</string>
+    <string name="profile_email_unverified">Your email isn\'t verified yet.</string>
+    <string name="profile_resend_verification">Resend</string>
+    <string name="profile_verification_sent">Verification email sent — check your inbox.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_subtitle">Customize your experience</string>
+    <string name="settings_sensitivity">Control Sensitivity</string>
+    <string name="settings_reset_defaults">Reset to Default</string>
+    <string name="settings_audio">Audio</string>
+    <string name="settings_music">Music</string>
+    <string name="settings_sfx">Sound Effects</string>
+    <string name="settings_gameplay">Gameplay</string>
+    <string name="settings_haptics">Haptics</string>
+    <string name="settings_difficulty">Difficulty</string>
+    <string name="settings_graphics">Graphics</string>
+    <string name="settings_quality">Quality</string>
+    <string name="settings_account">Account</string>
+    <string name="settings_privacy">Privacy</string>
+    <string name="settings_about">About</string>
+
+    <!-- Game -->
+    <string name="hud_deaths">Deaths</string>
+    <string name="hud_time">Time</string>
+    <string name="hud_level">Level %1$d</string>
+    <string name="hud_coins_fmt">Coins: %1$d</string>
+    <string name="hud_checkpoint">Checkpoint</string>
+    <string name="pause_title">Paused</string>
+    <string name="pause_resume">Resume</string>
+    <string name="pause_restart">Restart</string>
+    <string name="pause_quit">Quit to Menu</string>
+    <string name="gameover_title">Try Again</string>
+    <string name="gameover_deaths">You died %1$d times</string>
+    <string name="gameover_retry">Retry</string>
+    <string name="gameover_back">Back to Menu</string>
+    <string name="victory_title">Cleared!</string>
+    <string name="victory_next">Next Level</string>
+    <string name="victory_replay">Replay</string>
+
+    <!-- Downloads -->
+    <string name="download_title">Downloads</string>
+    <string name="download_start">Start</string>
+    <string name="download_pause">Pause</string>
+    <string name="download_resume">Resume</string>
+    <string name="download_cancel">Cancel</string>
+    <string name="download_retry">Retry</string>
+    <string name="download_speed">%1$s/s</string>
+    <string name="download_eta">ETA %1$s</string>
+    <string name="download_remaining">%1$s left</string>
+    <string name="download_integrity_failed">Integrity check failed</string>
+    <string name="download_network_failed">Network error — will retry</string>
+    <string name="download_license_missing">License check failed</string>
+
+    <!-- Permissions / misc -->
+    <string name="perm_notifications">Allow notifications to track download progress</string>
+
+    <!-- Levels -->
+    <string name="level_select_title">Select Level</string>
+    <string name="level_world">World %1$d</string>
+    <string name="level_locked">Locked</string>
+
+    <!-- Accessibility -->
+    <string name="cd_play">Play button</string>
+    <string name="cd_pause">Pause button</string>
+    <string name="cd_restart">Restart button</string>
+    <string name="cd_back">Back</string>
+</resources>

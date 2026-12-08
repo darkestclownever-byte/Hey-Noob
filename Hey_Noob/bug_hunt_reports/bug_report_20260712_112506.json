@@ -1,0 +1,1100 @@
+{
+  "0": {
+    "code": 1,
+    "issues": [
+      {
+        "file": "bug_hunter.py",
+        "line": 6,
+        "msg": "E401 [*] Multiple imports on one line"
+      },
+      {
+        "file": "bug_hunter.py",
+        "line": 6,
+        "msg": "I001 [*] Import block is un-sorted or un-formatted"
+      },
+      {
+        "file": "bug_hunter.py",
+        "line": 6,
+        "msg": "F401 [*] `shutil` imported but unused"
+      },
+      {
+        "file": "bug_hunter.py",
+        "line": 6,
+        "msg": "F401 [*] `textwrap` imported but unused"
+      },
+      {
+        "file": "bug_hunter.py",
+        "line": 72,
+        "msg": "E501 Line too long (179 > 120)"
+      },
+      {
+        "file": "bug_hunter.py",
+        "line": 72,
+        "msg": "E741 Ambiguous variable name: `l`"
+      },
+      {
+        "file": "bug_hunter.py",
+        "line": 73,
+        "msg": "E501 Line too long (200 > 120)"
+      },
+      {
+        "file": "bug_hunter.py",
+        "line": 73,
+        "msg": "E741 Ambiguous variable name: `l`"
+      },
+      {
+        "file": "bug_hunter.py",
+        "line": 73,
+        "msg": "PLR2004 Magic value used in comparison, consider replacing `3` with a constant variable"
+      },
+      {
+        "file": "bug_hunter.py",
+        "line": 75,
+        "msg": "E701 Multiple statements on one line (colon)"
+      },
+      {
+        "file": "bug_hunter.py",
+        "line": 75,
+        "msg": "E702 Multiple statements on one line (semicolon)"
+      },
+      {
+        "file": "bug_hunter.py",
+        "line": 75,
+        "msg": "E501 Line too long (170 > 120)"
+      },
+      {
+        "file": "bug_hunter.py",
+        "line": 76,
+        "msg": "E722 Do not use bare `except`"
+      },
+      {
+        "file": "bug_hunter.py",
+        "line": 76,
+        "msg": "E701 Multiple statements on one line (colon)"
+      },
+      {
+        "file": "bug_hunter.py",
+        "line": 77,
+        "msg": "E501 Line too long (185 > 120)"
+      },
+      {
+        "file": "bug_hunter.py",
+        "line": 77,
+        "msg": "E741 Ambiguous variable name: `l`"
+      },
+      {
+        "file": "bug_hunter.py",
+        "line": 77,
+        "msg": "PLR2004 Magic value used in comparison, consider replacing `2` with a constant variable"
+      },
+      {
+        "file": "bug_hunter.py",
+        "line": 79,
+        "msg": "E701 Multiple statements on one line (colon)"
+      },
+      {
+        "file": "bug_hunter.py",
+        "line": 79,
+        "msg": "E702 Multiple statements on one line (semicolon)"
+      },
+      {
+        "file": "bug_hunter.py",
+        "line": 79,
+        "msg": "E501 Line too long (184 > 120)"
+      },
+      {
+        "file": "bug_hunter.py",
+        "line": 80,
+        "msg": "E722 Do not use bare `except`"
+      },
+      {
+        "file": "bug_hunter.py",
+        "line": 80,
+        "msg": "E701 Multiple statements on one line (colon)"
+      },
+      {
+        "file": "bug_hunter.py",
+        "line": 84,
+        "msg": "E741 Ambiguous variable name: `l`"
+      },
+      {
+        "file": "bug_hunter.py",
+        "line": 84,
+        "msg": "E501 Line too long (121 > 120)"
+      },
+      {
+        "file": "bug_hunter.py",
+        "line": 87,
+        "msg": "E741 Ambiguous variable name: `l`"
+      },
+      {
+        "file": "bug_hunter.py",
+        "line": 87,
+        "msg": "E501 Line too long (147 > 120)"
+      },
+      {
+        "file": "bug_hunter.py",
+        "line": 89,
+        "msg": "E501 Line too long (178 > 120)"
+      },
+      {
+        "file": "bug_hunter.py",
+        "line": 94,
+        "msg": "PLW1510 `subprocess.run` without explicit `check` argument"
+      },
+      {
+        "file": "bug_hunter.py",
+        "line": 95,
+        "msg": "TRY300 Consider moving this statement to an `else` block"
+      },
+      {
+        "file": "bug_hunter.py",
+        "line": 120,
+        "msg": "E701 Multiple statements on one line (colon)"
+      },
+      {
+        "file": "bug_hunter.py",
+        "line": 124,
+        "msg": "E701 Multiple statements on one line (colon)"
+      },
+      {
+        "file": "bug_hunter.py",
+        "line": 124,
+        "msg": "ARG005 Unused lambda argument: `x`"
+      },
+      {
+        "file": "bug_hunter.py",
+        "line": 128,
+        "msg": "E701 Multiple statements on one line (colon)"
+      },
+      {
+        "file": "bug_hunter.py",
+        "line": 129,
+        "msg": "PLR2004 Magic value used in comparison, consider replacing `5` with a constant variable"
+      },
+      {
+        "file": "bug_hunter.py",
+        "line": 129,
+        "msg": "E701 Multiple statements on one line (colon)"
+      },
+      {
+        "file": "bug_hunter.py",
+        "line": 140,
+        "msg": "E741 Ambiguous variable name: `l`"
+      },
+      {
+        "file": "bug_hunter.py",
+        "line": 143,
+        "msg": "PTH123 `open()` should be replaced by `Path.open()`"
+      },
+      {
+        "file": "bug_hunter.py",
+        "line": 143,
+        "msg": "E701 Multiple statements on one line (colon)"
+      },
+      {
+        "file": "bug_hunter.py",
+        "line": 149,
+        "msg": "E501 Line too long (136 > 120)"
+      },
+      {
+        "file": "bug_hunter.py",
+        "line": 150,
+        "msg": "E501 Line too long (149 > 120)"
+      },
+      {
+        "file": "bug_hunter.py",
+        "line": 156,
+        "msg": "E501 Line too long (190 > 120)"
+      },
+      {
+        "file": "bug_hunter.py",
+        "line": 161,
+        "msg": "E501 Line too long (150 > 120)"
+      },
+      {
+        "file": "bug_hunter.py",
+        "line": 162,
+        "msg": "E701 Multiple statements on one line (colon)"
+      },
+      {
+        "file": "bug_hunter.py",
+        "line": 163,
+        "msg": "PLR5501 [*] Use `elif` instead of `else` then `if`, to reduce indentation"
+      },
+      {
+        "file": "bug_hunter.py",
+        "line": 172,
+        "msg": "PTH123 `open()` should be replaced by `Path.open()`"
+      },
+      {
+        "file": "bug_hunter.py",
+        "line": 172,
+        "msg": "E701 Multiple statements on one line (colon)"
+      },
+      {
+        "file": "bug_hunter.py",
+        "line": 186,
+        "msg": "E701 Multiple statements on one line (colon)"
+      },
+      {
+        "file": "bug_hunter.py",
+        "line": 192,
+        "msg": "E741 Ambiguous variable name: `l`"
+      },
+      {
+        "file": "bug_hunter.py",
+        "line": 196,
+        "msg": "E741 Ambiguous variable name: `l`"
+      },
+      {
+        "file": "scripts\\generate_assets.py",
+        "line": 48,
+        "msg": "PTH103 `os.makedirs()` should be replaced by `Path.mkdir(parents=True)`"
+      },
+      {
+        "file": "scripts\\generate_assets.py",
+        "line": 62,
+        "msg": "PLR2004 Magic value used in comparison, consider replacing `3` with a constant variable"
+      },
+      {
+        "file": "scripts\\generate_assets.py",
+        "line": 90,
+        "msg": "PTH118 `os.path.join()` should be replaced by `Path` with `/` operator"
+      },
+      {
+        "file": "scripts\\generate_assets.py",
+        "line": 94,
+        "msg": "PTH118 `os.path.join()` should be replaced by `Path` with `/` operator"
+      },
+      {
+        "file": "scripts\\generate_assets.py",
+        "line": 106,
+        "msg": "PTH118 `os.path.join()` should be replaced by `Path` with `/` operator"
+      },
+      {
+        "file": "scripts\\generate_assets.py",
+        "line": 108,
+        "msg": "ERA001 Found commented-out code"
+      },
+      {
+        "file": "scripts\\generate_assets.py",
+        "line": 114,
+        "msg": "PTH118 `os.path.join()` should be replaced by `Path` with `/` operator"
+      },
+      {
+        "file": "scripts\\generate_assets.py",
+        "line": 121,
+        "msg": "PTH118 `os.path.join()` should be replaced by `Path` with `/` operator"
+      },
+      {
+        "file": "scripts\\generate_assets.py",
+        "line": 129,
+        "msg": "PTH118 `os.path.join()` should be replaced by `Path` with `/` operator"
+      },
+      {
+        "file": "scripts\\generate_assets.py",
+        "line": 136,
+        "msg": "PTH118 `os.path.join()` should be replaced by `Path` with `/` operator"
+      },
+      {
+        "file": "scripts\\generate_assets.py",
+        "line": 166,
+        "msg": "PTH118 `os.path.join()` should be replaced by `Path` with `/` operator"
+      },
+      {
+        "file": "scripts\\generate_assets.py",
+        "line": 181,
+        "msg": "PTH118 `os.path.join()` should be replaced by `Path` with `/` operator"
+      },
+      {
+        "file": "scripts\\generate_assets.py",
+        "line": 186,
+        "msg": "PTH118 `os.path.join()` should be replaced by `Path` with `/` operator"
+      },
+      {
+        "file": "scripts\\generate_assets.py",
+        "line": 191,
+        "msg": "PTH118 `os.path.join()` should be replaced by `Path` with `/` operator"
+      },
+      {
+        "file": "scripts\\generate_assets.py",
+        "line": 192,
+        "msg": "ERA001 Found commented-out code"
+      },
+      {
+        "file": "scripts\\generate_assets.py",
+        "line": 200,
+        "msg": "PTH118 `os.path.join()` should be replaced by `Path` with `/` operator"
+      },
+      {
+        "file": "scripts\\generate_assets.py",
+        "line": 215,
+        "msg": "PLR0913 Too many arguments in function definition (7 > 5)"
+      },
+      {
+        "file": "scripts\\generate_assets.py",
+        "line": 240,
+        "msg": "PTH118 `os.path.join()` should be replaced by `Path` with `/` operator"
+      },
+      {
+        "file": "scripts\\generate_assets.py",
+        "line": 246,
+        "msg": "PTH118 `os.path.join()` should be replaced by `Path` with `/` operator"
+      },
+      {
+        "file": "scripts\\generate_assets.py",
+        "line": 249,
+        "msg": "PTH118 `os.path.join()` should be replaced by `Path` with `/` operator"
+      },
+      {
+        "file": "scripts\\generate_assets.py",
+        "line": 253,
+        "msg": "PTH118 `os.path.join()` should be replaced by `Path` with `/` operator"
+      },
+      {
+        "file": "scripts\\generate_assets.py",
+        "line": 260,
+        "msg": "PTH118 `os.path.join()` should be replaced by `Path` with `/` operator"
+      },
+      {
+        "file": "scripts\\generate_assets.py",
+        "line": 263,
+        "msg": "PTH118 `os.path.join()` should be replaced by `Path` with `/` operator"
+      },
+      {
+        "file": "scripts\\generate_assets.py",
+        "line": 271,
+        "msg": "B007 [*] Loop control variable `step` not used within loop body"
+      },
+      {
+        "file": "scripts\\generate_assets.py",
+        "line": 275,
+        "msg": "B905 [*] `zip()` without an explicit `strict=` parameter"
+      },
+      {
+        "file": "scripts\\generate_assets.py",
+        "line": 276,
+        "msg": "PTH118 `os.path.join()` should be replaced by `Path` with `/` operator"
+      },
+      {
+        "file": "scripts\\generate_assets.py",
+        "line": 280,
+        "msg": "PTH120 `os.path.dirname()` should be replaced by `Path.parent`"
+      },
+      {
+        "file": "scripts\\generate_assets.py",
+        "line": 280,
+        "msg": "PTH100 `os.path.abspath()` should be replaced by `Path.resolve()`"
+      },
+      {
+        "file": "scripts\\generate_assets.py",
+        "line": 281,
+        "msg": "PTH100 `os.path.abspath()` should be replaced by `Path.resolve()`"
+      },
+      {
+        "file": "scripts\\generate_assets.py",
+        "line": 281,
+        "msg": "PTH118 `os.path.join()` should be replaced by `Path` with `/` operator"
+      },
+      {
+        "file": "scripts\\generate_assets.py",
+        "line": 282,
+        "msg": "F841 [*] Local variable `art_res` is assigned to but never used"
+      },
+      {
+        "file": "scripts\\generate_assets.py",
+        "line": 282,
+        "msg": "PTH118 `os.path.join()` should be replaced by `Path` with `/` operator"
+      },
+      {
+        "file": "scripts\\generate_assets.py",
+        "line": 283,
+        "msg": "PTH118 `os.path.join()` should be replaced by `Path` with `/` operator"
+      },
+      {
+        "file": "scripts\\generate_assets.py",
+        "line": 284,
+        "msg": "PTH118 `os.path.join()` should be replaced by `Path` with `/` operator"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 15,
+        "msg": "E401 [*] Multiple imports on one line"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 15,
+        "msg": "I001 [*] Import block is un-sorted or un-formatted"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 15,
+        "msg": "F401 [*] `os` imported but unused"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 15,
+        "msg": "F401 [*] `math` imported but unused"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 30,
+        "msg": "E501 Line too long (142 > 120)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 57,
+        "msg": "PLR0913 Too many arguments in function definition (6 > 5)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 68,
+        "msg": "E701 Multiple statements on one line (colon)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 69,
+        "msg": "E701 Multiple statements on one line (colon)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 69,
+        "msg": "E702 Multiple statements on one line (semicolon)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 70,
+        "msg": "E702 Multiple statements on one line (semicolon)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 74,
+        "msg": "PLR0913 Too many arguments in function definition (6 > 5)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 78,
+        "msg": "B007 [*] Loop control variable `f` not used within loop body"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 80,
+        "msg": "F841 [*] Local variable `inp_vx` is assigned to but never used"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 81,
+        "msg": "E701 Multiple statements on one line (colon)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 81,
+        "msg": "E702 Multiple statements on one line (semicolon)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 87,
+        "msg": "E701 Multiple statements on one line (colon)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 103,
+        "msg": "ERA001 Found commented-out code"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 104,
+        "msg": "PLW0108 [*] Lambda may be unnecessary; consider inlining inner function"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 105,
+        "msg": "PLW0108 [*] Lambda may be unnecessary; consider inlining inner function"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 106,
+        "msg": "PLW0108 [*] Lambda may be unnecessary; consider inlining inner function"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 107,
+        "msg": "PLW0108 [*] Lambda may be unnecessary; consider inlining inner function"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 108,
+        "msg": "PLW0108 [*] Lambda may be unnecessary; consider inlining inner function"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 109,
+        "msg": "PLW0108 [*] Lambda may be unnecessary; consider inlining inner function"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 110,
+        "msg": "PLW0108 [*] Lambda may be unnecessary; consider inlining inner function"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 111,
+        "msg": "PLW0108 [*] Lambda may be unnecessary; consider inlining inner function"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 112,
+        "msg": "PLW0108 [*] Lambda may be unnecessary; consider inlining inner function"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 113,
+        "msg": "PLW0108 [*] Lambda may be unnecessary; consider inlining inner function"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 117,
+        "msg": "E702 Multiple statements on one line (semicolon)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 118,
+        "msg": "E701 Multiple statements on one line (colon)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 118,
+        "msg": "E702 Multiple statements on one line (semicolon)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 119,
+        "msg": "E701 Multiple statements on one line (colon)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 123,
+        "msg": "E702 Multiple statements on one line (semicolon)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 124,
+        "msg": "E701 Multiple statements on one line (colon)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 124,
+        "msg": "E702 Multiple statements on one line (semicolon)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 124,
+        "msg": "E702 Multiple statements on one line (semicolon)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 129,
+        "msg": "E702 Multiple statements on one line (semicolon)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 137,
+        "msg": "E702 Multiple statements on one line (semicolon)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 138,
+        "msg": "E701 Multiple statements on one line (colon)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 138,
+        "msg": "E702 Multiple statements on one line (semicolon)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 138,
+        "msg": "E702 Multiple statements on one line (semicolon)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 139,
+        "msg": "E701 Multiple statements on one line (colon)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 144,
+        "msg": "E702 Multiple statements on one line (semicolon)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 149,
+        "msg": "E702 Multiple statements on one line (semicolon)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 154,
+        "msg": "E702 Multiple statements on one line (semicolon)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 155,
+        "msg": "E701 Multiple statements on one line (colon)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 159,
+        "msg": "E702 Multiple statements on one line (semicolon)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 160,
+        "msg": "E701 Multiple statements on one line (colon)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 161,
+        "msg": "E702 Multiple statements on one line (semicolon)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 165,
+        "msg": "E702 Multiple statements on one line (semicolon)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 166,
+        "msg": "E701 Multiple statements on one line (colon)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 166,
+        "msg": "E702 Multiple statements on one line (semicolon)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 166,
+        "msg": "E702 Multiple statements on one line (semicolon)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 172,
+        "msg": "E702 Multiple statements on one line (semicolon)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 174,
+        "msg": "E702 Multiple statements on one line (semicolon)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 176,
+        "msg": "E702 Multiple statements on one line (semicolon)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 176,
+        "msg": "E702 Multiple statements on one line (semicolon)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 178,
+        "msg": "E702 Multiple statements on one line (semicolon)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 178,
+        "msg": "E702 Multiple statements on one line (semicolon)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 191,
+        "msg": "E702 Multiple statements on one line (semicolon)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 191,
+        "msg": "E702 Multiple statements on one line (semicolon)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 192,
+        "msg": "PLR0913 Too many arguments in function definition (6 > 5)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 201,
+        "msg": "PLR0913 Too many arguments in function definition (6 > 5)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 204,
+        "msg": "E701 Multiple statements on one line (colon)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 206,
+        "msg": "E702 Multiple statements on one line (semicolon)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 216,
+        "msg": "F541 [*] f-string without any placeholders"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 224,
+        "msg": "PLR0913 Too many arguments in function definition (6 > 5)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 226,
+        "msg": "ERA001 Found commented-out code"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 227,
+        "msg": "E701 Multiple statements on one line (colon)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 229,
+        "msg": "E701 Multiple statements on one line (colon)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 231,
+        "msg": "E702 Multiple statements on one line (semicolon)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 231,
+        "msg": "E702 Multiple statements on one line (semicolon)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 233,
+        "msg": "E701 Multiple statements on one line (colon)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 236,
+        "msg": "E501 Line too long (133 > 120)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 244,
+        "msg": "PLR0913 Too many arguments in function definition (6 > 5)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 252,
+        "msg": "E501 Line too long (122 > 120)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 256,
+        "msg": "B007 Loop control variable `i` not used within loop body"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 256,
+        "msg": "B905 [*] `zip()` without an explicit `strict=` parameter"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 261,
+        "msg": "E501 Line too long (135 > 120)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 268,
+        "msg": "PLR0913 Too many arguments in function definition (6 > 5)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 283,
+        "msg": "E501 Line too long (146 > 120)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 291,
+        "msg": "PLR0913 Too many arguments in function definition (6 > 5)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 295,
+        "msg": "E702 Multiple statements on one line (semicolon)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 297,
+        "msg": "E701 Multiple statements on one line (colon)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 307,
+        "msg": "E501 Line too long (188 > 120)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 321,
+        "msg": "PLR2004 Magic value used in comparison, consider replacing `10` with a constant variable"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 321,
+        "msg": "E701 Multiple statements on one line (colon)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 322,
+        "msg": "PLR2004 Magic value used in comparison, consider replacing `20` with a constant variable"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 322,
+        "msg": "E701 Multiple statements on one line (colon)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 323,
+        "msg": "PLR2004 Magic value used in comparison, consider replacing `40` with a constant variable"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 323,
+        "msg": "E701 Multiple statements on one line (colon)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 324,
+        "msg": "PLR2004 Magic value used in comparison, consider replacing `70` with a constant variable"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 324,
+        "msg": "E701 Multiple statements on one line (colon)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 325,
+        "msg": "PLR2004 Magic value used in comparison, consider replacing `100` with a constant variable"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 325,
+        "msg": "E701 Multiple statements on one line (colon)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 329,
+        "msg": "E701 Multiple statements on one line (colon)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 330,
+        "msg": "PLR2004 Magic value used in comparison, consider replacing `2` with a constant variable"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 330,
+        "msg": "E701 Multiple statements on one line (colon)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 331,
+        "msg": "PLR2004 Magic value used in comparison, consider replacing `3` with a constant variable"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 331,
+        "msg": "E701 Multiple statements on one line (colon)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 332,
+        "msg": "PLR2004 Magic value used in comparison, consider replacing `4` with a constant variable"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 332,
+        "msg": "E701 Multiple statements on one line (colon)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 336,
+        "msg": "PLR0915 Too many statements (54 > 50)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 344,
+        "msg": "F841 [*] Local variable `checkpoints` is assigned to but never used"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 369,
+        "msg": "B007 [*] Loop control variable `si` not used within loop body"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 370,
+        "msg": "E701 Multiple statements on one line (colon)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 383,
+        "msg": "E701 Multiple statements on one line (colon)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 395,
+        "msg": "E702 Multiple statements on one line (semicolon)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 397,
+        "msg": "E701 Multiple statements on one line (colon)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 397,
+        "msg": "E702 Multiple statements on one line (semicolon)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 400,
+        "msg": "SIM108 [*] Use ternary operator `name = f\"Lesson {level_id + 1}: {name_bit}\" if tutorial else f\"{theme} {level_id % LEVELS_PER_WORLD + 1}\"` instead of `if`-`else`-block"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 400,
+        "msg": "E701 Multiple statements on one line (colon)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 401,
+        "msg": "E701 Multiple statements on one line (colon)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 406,
+        "msg": "PLR2004 Magic value used in comparison, consider replacing `3` with a constant variable"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 407,
+        "msg": "E501 Line too long (132 > 120)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 418,
+        "msg": "E501 Line too long (129 > 120)"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 443,
+        "msg": "PTH123 `open()` should be replaced by `Path.open()`"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 452,
+        "msg": "PTH123 `open()` should be replaced by `Path.open()`"
+      },
+      {
+        "file": "scripts\\generate_levels.py",
+        "line": 453,
+        "msg": "E501 Line too long (139 > 120)"
+      },
+      {
+        "file": "scripts\\pack_levels.py",
+        "line": 22,
+        "msg": "PTH123 `open()` should be replaced by `Path.open()`"
+      },
+      {
+        "file": "scripts\\pack_levels.py",
+        "line": 29,
+        "msg": "PTH120 `os.path.dirname()` should be replaced by `Path.parent`"
+      },
+      {
+        "file": "scripts\\pack_levels.py",
+        "line": 29,
+        "msg": "PTH100 `os.path.abspath()` should be replaced by `Path.resolve()`"
+      },
+      {
+        "file": "scripts\\pack_levels.py",
+        "line": 30,
+        "msg": "PTH100 `os.path.abspath()` should be replaced by `Path.resolve()`"
+      },
+      {
+        "file": "scripts\\pack_levels.py",
+        "line": 30,
+        "msg": "PTH118 `os.path.join()` should be replaced by `Path` with `/` operator"
+      },
+      {
+        "file": "scripts\\pack_levels.py",
+        "line": 32,
+        "msg": "PTH118 `os.path.join()` should be replaced by `Path` with `/` operator"
+      },
+      {
+        "file": "scripts\\pack_levels.py",
+        "line": 33,
+        "msg": "PTH118 `os.path.join()` should be replaced by `Path` with `/` operator"
+      },
+      {
+        "file": "scripts\\pack_levels.py",
+        "line": 38,
+        "msg": "PTH103 `os.makedirs()` should be replaced by `Path.mkdir(parents=True)`"
+      },
+      {
+        "file": "scripts\\pack_levels.py",
+        "line": 39,
+        "msg": "PTH118 `os.path.join()` should be replaced by `Path` with `/` operator"
+      },
+      {
+        "file": "scripts\\pack_levels.py",
+        "line": 40,
+        "msg": "PTH123 `open()` should be replaced by `Path.open()`"
+      },
+      {
+        "file": "scripts\\pack_levels.py",
+        "line": 44,
+        "msg": "F841 [*] Local variable `per` is assigned to but never used"
+      },
+      {
+        "file": "scripts\\pack_levels.py",
+        "line": 52,
+        "msg": "PTH118 `os.path.join()` should be replaced by `Path` with `/` operator"
+      },
+      {
+        "file": "scripts\\pack_levels.py",
+        "line": 56,
+        "msg": "PTH118 `os.path.join()` should be replaced by `Path` with `/` operator"
+      },
+      {
+        "file": "scripts\\pack_levels.py",
+        "line": 59,
+        "msg": "PTH202 `os.path.getsize` should be replaced by `Path.stat().st_size`"
+      },
+      {
+        "file": "scripts\\pack_levels.py",
+        "line": 69,
+        "msg": "PLR2004 Magic value used in comparison, consider replacing `2` with a constant variable"
+      },
+      {
+        "file": "scripts\\pack_levels.py",
+        "line": 77,
+        "msg": "PTH123 `open()` should be replaced by `Path.open()`"
+      },
+      {
+        "file": "scripts\\pack_levels.py",
+        "line": 77,
+        "msg": "PTH118 `os.path.join()` should be replaced by `Path` with `/` operator"
+      }
+    ],
+    "duration": 1.1183159351348877,
+    "raw_out": "bug_hunter.py:6:1: E401 [*] Multiple imports on one line\nbug_hunter.py:6:1: I001 [*] Import block is un-sorted or un-formatted\nbug_hunter.py:6:51: F401 [*] `shutil` imported but unused\nbug_hunter.py:6:59: F401 [*] `textwrap` imported but unused\nbug_hunter.py:72:121: E501 Line too long (179 > 120)\nbug_hunter.py:72:133: E741 Ambiguous variable name: `l`\nbug_hunter.py:73:121: E501 Line too long (200 > 120)\nbug_hunter.py:73:133: E741 Ambiguous variable name: `l`\nbug_hunter.py:73:181: PLR2004 Magic value used in comparison, consider replacing `3` with a constant variable\nbug_hunter.py:75:8: E701 Multiple statements on one line (colon)\nbug_hunter.py:75:32: E702 Multiple statements on one line (semicolon)\nbug_hunter.py:75:121: E501 Line too long (170 > 120)\nbug_hunter.py:76:5: E722 Do not use bare `except`\nbug_hunter.py:76:11: E701 Multiple statements on one line (colon)\nbug_hunter.py:77:121: E501 Line too long (185 > 120)\nbug_hunter.py:77:136: E741 Ambiguous variable name: `l`\nbug_hunter.py:77:184: PLR2004 Magic value used in comparison, consider replacing `2` with a constant variable\nbug_hunter.py:79:8: E701 Multiple statements on one line (colon)\nbug_hunter.py:79:32: E702 Multiple statements on one line (semicolon)\nbug_hunter.py:79:121: E501 Line too long (184 > 120)\nbug_hunter.py:80:5: E722 Do not use bare `except`\nbug_hunter.py:80:11: E701 Multiple statements on one line (colon)\nbug_hunter.py:84:61: E741 Ambiguous variable name: `l`\nbug_hunter.py:84:121: E501 Line too long (121 > 120)\nbug_hunter.py:87:59: E741 Ambiguous variable name: `l`\nbug_hunter.py:87:121: E501 Line too long (147 > 120)\nbug_hunter.py:89:121: E501 Line too long (178 > 120)\nbug_hunter.py:94:15: PLW1510 `subprocess.run` without explicit `check` argument\nbug_hunter.py:95:9: TRY300 Consider moving this statement to an `else` block\nbug_hunter.py:120:11: E701 Multiple statements on one line (colon)\nbug_hunter.py:124:18: E701 Multiple statements on one line (colon)\nbug_hunter.py:124:69: ARG005 Unused lambda argument: `x`\nbug_hunter.py:128:24: E701 Multiple statements on one line (colon)\nbug_hunter.py:129:22: PLR2004 Magic value used in comparison, consider replacing `5` with a constant variable\nbug_hunter.py:129:23: E701 Multiple statements on one line (colon)\nbug_hunter.py:140:51: E741 Ambiguous variable name: `l`\nbug_hunter.py:143:10: PTH123 `open()` should be replaced by `Path.open()`\nbug_hunter.py:143:35: E701 Multiple statements on one line (colon)\nbug_hunter.py:149:121: E501 Line too long (136 > 120)\nbug_hunter.py:150:121: E501 Line too long (149 > 120)\nbug_hunter.py:156:121: E501 Line too long (190 > 120)\nbug_hunter.py:161:121: E501 Line too long (150 > 120)\nbug_hunter.py:162:28: E701 Multiple statements on one line (colon)\nbug_hunter.py:163:9: PLR5501 [*] Use `elif` instead of `else` then `if`, to reduce indentation\nbug_hunter.py:172:10: PTH123 `open()` should be replaced by `Path.open()`\nbug_hunter.py:172:35: E701 Multiple statements on one line (colon)\nbug_hunter.py:186:15: E701 Multiple statements on one line (colon)\nbug_hunter.py:192:28: E741 Ambiguous variable name: `l`\nbug_hunter.py:196:71: E741 Ambiguous variable name: `l`\nscripts\\generate_assets.py:48:5: PTH103 `os.makedirs()` should be replaced by `Path.mkdir(parents=True)`\nscripts\\generate_assets.py:62:21: PLR2004 Magic value used in comparison, consider replacing `3` with a constant variable\nscripts\\generate_assets.py:90:16: PTH118 `os.path.join()` should be replaced by `Path` with `/` operator\nscripts\\generate_assets.py:94:15: PTH118 `os.path.join()` should be replaced by `Path` with `/` operator\nscripts\\generate_assets.py:106:14: PTH118 `os.path.join()` should be replaced by `Path` with `/` operator\nscripts\\generate_assets.py:108:5: ERA001 Found commented-out code\nscripts\\generate_assets.py:114:14: PTH118 `os.path.join()` should be replaced by `Path` with `/` operator\nscripts\\generate_assets.py:121:14: PTH118 `os.path.join()` should be replaced by `Path` with `/` operator\nscripts\\generate_assets.py:129:14: PTH118 `os.path.join()` should be replaced by `Path` with `/` operator\nscripts\\generate_assets.py:136:14: PTH118 `os.path.join()` should be replaced by `Path` with `/` operator\nscripts\\generate_assets.py:166:14: PTH118 `os.path.join()` should be replaced by `Path` with `/` operator\nscripts\\generate_assets.py:181:13: PTH118 `os.path.join()` should be replaced by `Path` with `/` operator\nscripts\\generate_assets.py:186:13: PTH118 `os.path.join()` should be replaced by `Path` with `/` operator\nscripts\\generate_assets.py:191:13: PTH118 `os.path.join()` should be replaced by `Path` with `/` operator\nscripts\\generate_assets.py:192:5: ERA001 Found commented-out code\nscripts\\generate_assets.py:200:13: PTH118 `os.path.join()` should be replaced by `Path` with `/` operator\nscripts\\generate_assets.py:215:5: PLR0913 Too many arguments in function definition (7 > 5)\nscripts\\generate_assets.py:240:15: PTH118 `os.path.join()` should be replaced by `Path` with `/` operator\nscripts\\generate_assets.py:246:15: PTH118 `os.path.join()` should be replaced by `Path` with `/` operator\nscripts\\generate_assets.py:249:15: PTH118 `os.path.join()` should be replaced by `Path` with `/` operator\nscripts\\generate_assets.py:253:15: PTH118 `os.path.join()` should be replaced by `Path` with `/` operator\nscripts\\generate_assets.py:260:15: PTH118 `os.path.join()` should be replaced by `Path` with `/` operator\nscripts\\generate_assets.py:263:15: PTH118 `os.path.join()` should be replaced by `Path` with `/` operator\nscripts\\generate_assets.py:271:9: B007 [*] Loop control variable `step` not used within loop body\nscripts\\generate_assets.py:275:37: B905 [*] `zip()` without an explicit `strict=` parameter\nscripts\\generate_assets.py:276:15: PTH118 `os.path.join()` should be replaced by `Path` with `/` operator\nscripts\\generate_assets.py:280:12: PTH120 `os.path.dirname()` should be replaced by `Path.parent`\nscripts\\generate_assets.py:280:28: PTH100 `os.path.abspath()` should be replaced by `Path.resolve()`\nscripts\\generate_assets.py:281:12: PTH100 `os.path.abspath()` should be replaced by `Path.resolve()`\nscripts\\generate_assets.py:281:28: PTH118 `os.path.join()` should be replaced by `Path` with `/` operator\nscripts\\generate_assets.py:282:5: F841 [*] Local variable `art_res` is assigned to but never used\nscripts\\generate_assets.py:282:22: PTH118 `os.path.join()` should be replaced by `Path` with `/` operator\nscripts\\generate_assets.py:283:25: PTH118 `os.path.join()` should be replaced by `Path` with `/` operator\nscripts\\generate_assets.py:284:24: PTH118 `os.path.join()` should be replaced by `Path` with `/` operator\nscripts\\generate_levels.py:15:1: E401 [*] Multiple imports on one line\nscripts\\generate_levels.py:15:1: I001 [*] Import block is un-sorted or un-formatted\nscripts\\generate_levels.py:15:24: F401 [*] `os` imported but unused\nscripts\\generate_levels.py:15:36: F401 [*] `math` imported but unused\nscripts\\generate_levels.py:30:121: E501 Line too long (142 > 120)\nscripts\\generate_levels.py:57:5: PLR0913 Too many arguments in function definition (6 > 5)\nscripts\\generate_levels.py:68:43: E701 Multiple statements on one line (colon)\nscripts\\generate_levels.py:69:35: E701 Multiple statements on one line (colon)\nscripts\\generate_levels.py:69:54: E702 Multiple statements on one line (semicolon)\nscripts\\generate_levels.py:70:41: E702 Multiple statements on one line (semicolon)\nscripts\\generate_levels.py:74:5: PLR0913 Too many arguments in function definition (6 > 5)\nscripts\\generate_levels.py:78:9: B007 [*] Loop control variable `f` not used within loop body\nscripts\\generate_levels.py:80:9: F841 [*] Local variable `inp_vx` is assigned to but never used\nscripts\\generate_levels.py:81:32: E701 Multiple statements on one line (colon)\nscripts\\generate_levels.py:81:47: E702 Multiple statements on one line (semicolon)\nscripts\\generate_levels.py:87:24: E701 Multiple statements on one line (colon)\nscripts\\generate_levels.py:103:5: ERA001 Found commented-out code\nscripts\\generate_levels.py:104:46: PLW0108 [*] Lambda may be unnecessary; consider inlining inner function\nscripts\\generate_levels.py:105:46: PLW0108 [*] Lambda may be unnecessary; consider inlining inner function\nscripts\\generate_levels.py:106:46: PLW0108 [*] Lambda may be unnecessary; consider inlining inner function\nscripts\\generate_levels.py:107:46: PLW0108 [*] Lambda may be unnecessary; consider inlining inner function\nscripts\\generate_levels.py:108:46: PLW0108 [*] Lambda may be unnecessary; consider inlining inner function\nscripts\\generate_levels.py:109:46: PLW0108 [*] Lambda may be unnecessary; consider inlining inner function\nscripts\\generate_levels.py:110:46: PLW0108 [*] Lambda may be unnecessary; consider inlining inner function\nscripts\\generate_levels.py:111:46: PLW0108 [*] Lambda may be unnecessary; consider inlining inner function\nscripts\\generate_levels.py:112:46: PLW0108 [*] Lambda may be unnecessary; consider inlining inner function\nscripts\\generate_levels.py:113:46: PLW0108 [*] Lambda may be unnecessary; consider inlining inner function\nscripts\\generate_levels.py:117:12: E702 Multiple statements on one line (semicolon)\nscripts\\generate_levels.py:118:31: E701 Multiple statements on one line (colon)\nscripts\\generate_levels.py:118:57: E702 Multiple statements on one line (semicolon)\nscripts\\generate_levels.py:119:31: E701 Multiple statements on one line (colon)\nscripts\\generate_levels.py:123:12: E702 Multiple statements on one line (semicolon)\nscripts\\generate_levels.py:124:29: E701 Multiple statements on one line (colon)\nscripts\\generate_levels.py:124:48: E702 Multiple statements on one line (semicolon)\nscripts\\generate_levels.py:124:68: E702 Multiple statements on one line (semicolon)\nscripts\\generate_levels.py:129:12: E702 Multiple statements on one line (semicolon)\nscripts\\generate_levels.py:137:12: E702 Multiple statements on one line (semicolon)\nscripts\\generate_levels.py:138:29: E701 Multiple statements on one line (colon)\nscripts\\generate_levels.py:138:48: E702 Multiple statements on one line (semicolon)\nscripts\\generate_levels.py:138:68: E702 Multiple statements on one line (semicolon)\nscripts\\generate_levels.py:139:31: E701 Multiple statements on one line (colon)\nscripts\\generate_levels.py:144:12: E702 Multiple statements on one line (semicolon)\nscripts\\generate_levels.py:149:12: E702 Multiple statements on one line (semicolon)\nscripts\\generate_levels.py:154:12: E702 Multiple statements on one line (semicolon)\nscripts\\generate_levels.py:155:22: E701 Multiple statements on one line (colon)\nscripts\\generate_levels.py:159:12: E702 Multiple statements on one line (semicolon)\nscripts\\generate_levels.py:160:25: E701 Multiple statements on one line (colon)\nscripts\\generate_levels.py:161:20: E702 Multiple statements on one line (semicolon)\nscripts\\generate_levels.py:165:12: E702 Multiple statements on one line (semicolon)\nscripts\\generate_levels.py:166:29: E701 Multiple statements on one line (colon)\nscripts\\generate_levels.py:166:48: E702 Multiple statements on one line (semicolon)\nscripts\\generate_levels.py:166:68: E702 Multiple statements on one line (semicolon)\nscripts\\generate_levels.py:172:12: E702 Multiple statements on one line (semicolon)\nscripts\\generate_levels.py:174:29: E702 Multiple statements on one line (semicolon)\nscripts\\generate_levels.py:176:22: E702 Multiple statements on one line (semicolon)\nscripts\\generate_levels.py:176:42: E702 Multiple statements on one line (semicolon)\nscripts\\generate_levels.py:178:30: E702 Multiple statements on one line (semicolon)\nscripts\\generate_levels.py:178:64: E702 Multiple statements on one line (semicolon)\nscripts\\generate_levels.py:191:25: E702 Multiple statements on one line (semicolon)\nscripts\\generate_levels.py:191:53: E702 Multiple statements on one line (semicolon)\nscripts\\generate_levels.py:192:9: PLR0913 Too many arguments in function definition (6 > 5)\nscripts\\generate_levels.py:201:9: PLR0913 Too many arguments in function definition (6 > 5)\nscripts\\generate_levels.py:204:29: E701 Multiple statements on one line (colon)\nscripts\\generate_levels.py:206:34: E702 Multiple statements on one line (semicolon)\nscripts\\generate_levels.py:216:38: F541 [*] f-string without any placeholders\nscripts\\generate_levels.py:224:9: PLR0913 Too many arguments in function definition (6 > 5)\nscripts\\generate_levels.py:226:9: ERA001 Found commented-out code\nscripts\\generate_levels.py:227:26: E701 Multiple statements on one line (colon)\nscripts\\generate_levels.py:229:28: E701 Multiple statements on one line (colon)\nscripts\\generate_levels.py:231:29: E702 Multiple statements on one line (semicolon)\nscripts\\generate_levels.py:231:52: E702 Multiple statements on one line (semicolon)\nscripts\\generate_levels.py:233:32: E701 Multiple statements on one line (colon)\nscripts\\generate_levels.py:236:121: E501 Line too long (133 > 120)\nscripts\\generate_levels.py:244:9: PLR0913 Too many arguments in function definition (6 > 5)\nscripts\\generate_levels.py:252:121: E501 Line too long (122 > 120)\nscripts\\generate_levels.py:256:13: B007 Loop control variable `i` not used within loop body\nscripts\\generate_levels.py:256:38: B905 [*] `zip()` without an explicit `strict=` parameter\nscripts\\generate_levels.py:261:121: E501 Line too long (135 > 120)\nscripts\\generate_levels.py:268:9: PLR0913 Too many arguments in function definition (6 > 5)\nscripts\\generate_levels.py:283:121: E501 Line too long (146 > 120)\nscripts\\generate_levels.py:291:9: PLR0913 Too many arguments in function definition (6 > 5)\nscripts\\generate_levels.py:295:33: E702 Multiple statements on one line (semicolon)\nscripts\\generate_levels.py:297:34: E701 Multiple statements on one line (colon)\nscripts\\generate_levels.py:307:121: E501 Line too long (188 > 120)\nscripts\\generate_levels.py:321:13: PLR2004 Magic value used in comparison, consider replacing `10` with a constant variable\nscripts\\generate_levels.py:321:15: E701 Multiple statements on one line (colon)\nscripts\\generate_levels.py:322:13: PLR2004 Magic value used in comparison, consider replacing `20` with a constant variable\nscripts\\generate_levels.py:322:15: E701 Multiple statements on one line (colon)\nscripts\\generate_levels.py:323:13: PLR2004 Magic value used in comparison, consider replacing `40` with a constant variable\nscripts\\generate_levels.py:323:15: E701 Multiple statements on one line (colon)\nscripts\\generate_levels.py:324:13: PLR2004 Magic value used in comparison, consider replacing `70` with a constant variable\nscripts\\generate_levels.py:324:15: E701 Multiple statements on one line (colon)\nscripts\\generate_levels.py:325:13: PLR2004 Magic value used in comparison, consider replacing `100` with a constant variable\nscripts\\generate_levels.py:325:16: E701 Multiple statements on one line (colon)\nscripts\\generate_levels.py:329:17: E701 Multiple statements on one line (colon)\nscripts\\generate_levels.py:330:16: PLR2004 Magic value used in comparison, consider replacing `2` with a constant variable\nscripts\\generate_levels.py:330:17: E701 Multiple statements on one line (colon)\nscripts\\generate_levels.py:331:16: PLR2004 Magic value used in comparison, consider replacing `3` with a constant variable\nscripts\\generate_levels.py:331:17: E701 Multiple statements on one line (colon)\nscripts\\generate_levels.py:332:16: PLR2004 Magic value used in comparison, consider replacing `4` with a constant variable\nscripts\\generate_levels.py:332:17: E701 Multiple statements on one line (colon)\nscripts\\generate_levels.py:336:5: PLR0915 Too many statements (54 > 50)\nscripts\\generate_levels.py:344:5: F841 [*] Local variable `checkpoints` is assigned to but never used\nscripts\\generate_levels.py:369:9: B007 [*] Loop control variable `si` not used within loop body\nscripts\\generate_levels.py:370:23: E701 Multiple statements on one line (colon)\nscripts\\generate_levels.py:383:53: E701 Multiple statements on one line (colon)\nscripts\\generate_levels.py:395:15: E702 Multiple statements on one line (semicolon)\nscripts\\generate_levels.py:397:25: E701 Multiple statements on one line (colon)\nscripts\\generate_levels.py:397:38: E702 Multiple statements on one line (semicolon)\nscripts\\generate_levels.py:400:5: SIM108 [*] Use ternary operator `name = f\"Lesson {level_id + 1}: {name_bit}\" if tutorial else f\"{theme} {level_id % LEVELS_PER_WORLD + 1}\"` instead of `if`-`else`-block\nscripts\\generate_levels.py:400:16: E701 Multiple statements on one line (colon)\nscripts\\generate_levels.py:401:9: E701 Multiple statements on one line (colon)\nscripts\\generate_levels.py:406:34: PLR2004 Magic value used in comparison, consider replacing `3` with a constant variable\nscripts\\generate_levels.py:407:121: E501 Line too long (132 > 120)\nscripts\\generate_levels.py:418:121: E501 Line too long (129 > 120)\nscripts\\generate_levels.py:443:14: PTH123 `open()` should be replaced by `Path.open()`\nscripts\\generate_levels.py:452:10: PTH123 `open()` should be replaced by `Path.open()`\nscripts\\generate_levels.py:453:121: E501 Line too long (139 > 120)\nscripts\\pack_levels.py:22:10: PTH123 `open()` should be replaced by `Path.open()`\nscripts\\pack_levels.py:29:12: PTH120 `os.path.dirname()` should be replaced by `Path.parent`\nscripts\\pack_levels.py:29:28: PTH100 `os.path.abspath()` should be replaced by `Path.resolve()`\nscripts\\pack_levels.py:30:12: PTH100 `os.path.abspath()` should be replaced by `Path.resolve()`\nscripts\\pack_levels.py:30:28: PTH118 `os.path.join()` should be replaced by `Path` with `/` operator\nscripts\\pack_levels.py:32:41: PTH118 `os.path.join()` should be replaced by `Path` with `/` operator\nscripts\\pack_levels.py:33:38: PTH118 `os.path.join()` should be replaced by `Path` with `/` operator\nscripts\\pack_levels.py:38:5: PTH103 `os.makedirs()` should be replaced by `Path.mkdir(parents=True)`\nscripts\\pack_levels.py:39:18: PTH118 `os.path.join()` should be replaced by `Path` with `/` operator\nscripts\\pack_levels.py:40:10: PTH123 `open()` should be replaced by `Path.open()`\nscripts\\pack_levels.py:44:5: F841 [*] Local variable `per` is assigned to but never used\nscripts\\pack_levels.py:52:21: PTH118 `os.path.join()` should be replaced by `Path` with `/` operator\nscripts\\pack_levels.py:56:23: PTH118 `os.path.join()` should be replaced by `Path` with `/` operator\nscripts\\pack_levels.py:59:16: PTH202 `os.path.getsize` should be replaced by `Path.stat().st_size`\nscripts\\pack_levels.py:69:33: PLR2004 Magic value used in comparison, consider replacing `2` with a constant variable\nscripts\\pack_levels.py:77:10: PTH123 `open()` should be replaced by `Path.open()`\nscripts\\pack_levels.py:77:15: PTH118 `os.path.join()` should be replaced by `Path` with `/` operator\nFound 218 errors.\n[*] 30 fixable with the `--fix` option.\n",
+    "raw_err": "warning: The top-level linter settings are deprecated in favour of their counterparts in the `lint` section. Please update the following options in `pyproject.toml`:\n  - 'fixable' -> 'lint.fixable'\n  - 'ignore' -> 'lint.ignore'\n  - 'select' -> 'lint.select'\n"
+  }
+}

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingStart="@dimen/spacing_m"
+    android:paddingEnd="@dimen/spacing_m"
+    android:paddingTop="6dp"
+    android:paddingBottom="6dp">
+
+    <FrameLayout
+        android:layout_width="30dp"
+        android:layout_height="30dp">
+
+        <TextView
+            android:id="@+id/lbRank"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:textColor="@color/text_secondary"
+            android:textStyle="bold"
+            android:textSize="@dimen/text_body"
+            tools:text="4" />
+    </FrameLayout>
+
+    <!-- No per-user avatar art exists in the project (LeaderboardEntry has
+         no avatar field), so this uses an initial-letter circle instead of
+         inventing an avatar image, same approach as the shop's item chips. -->
+    <TextView
+        android:id="@+id/lbAvatar"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:layout_marginStart="@dimen/spacing_s"
+        android:background="@drawable/bg_avatar_circle"
+        android:gravity="center"
+        android:textColor="@color/text_inverse"
+        android:textStyle="bold"
+        android:textSize="@dimen/text_body"
+        tools:text="D" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_weight="1"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/spacing_m"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/lbName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/text_body"
+            android:textStyle="bold"
+            tools:text="DarkestClown" />
+
+        <TextView
+            android:id="@+id/lbValue"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary"
+            android:textSize="@dimen/text_caption"
+            tools:text="02:14" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/lbDeltaContainer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <ImageView
+            android:id="@+id/lbDeltaIcon"
+            android:layout_width="14dp"
+            android:layout_height="14dp"
+            android:src="@drawable/ic_arrow_up"
+            tools:ignore="ContentDescription" />
+
+        <TextView
+            android:id="@+id/lbDeltaValue"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="2dp"
+            android:textSize="@dimen/text_caption"
+            android:textStyle="bold"
+            tools:text="2"
+            tools:textColor="@color/status_success" />
+    </LinearLayout>
+
+</LinearLayout>

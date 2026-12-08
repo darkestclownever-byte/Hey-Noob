@@ -1,0 +1,51 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Cloud save: each player can only read/write their own save doc.
+    match /saves/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // Leaderboards: readable by any signed-in player (so the leaderboard
+    // screen can display standings), but NEVER writable directly from the
+    // client. Scores can only be written by submitLevelScore /
+    // submitGlobalScore in functions/index.js, which use the Admin SDK
+    // (Admin SDK bypasses these rules entirely) after validating the
+    // submission server-side. This is what stops a tampered/rooted client
+    // from just writing a fake score straight into Firestore -- see
+    // LeaderboardManager.kt for the client-side half of this.
+    match /leaderboards/{boardId}/scores/{uid} {
+      allow read: if request.auth != null;
+      allow write: if false;
+    }
+
+    // Friends / social graph: everything here is written exclusively by
+    // the Cloud Functions in functions/index.js (ensureFriendCode,
+    // sendFriendRequest, respondFriendRequest, removeFriend), never
+    // directly by a client -- otherwise a player could forge a friend
+    // request's sender name, add themselves to a stranger's friends list,
+    // or claim someone else's friend code. Clients only ever read their
+    // own subcollections and call the onCall functions to mutate.
+    match /users/{uid} {
+      // Public-ish profile doc (displayName + friendCode) -- readable by
+      // any signed-in player so friend-code lookup and name display work.
+      allow read: if request.auth != null;
+      allow write: if false;
+
+      match /friends/{friendUid} {
+        allow read: if request.auth != null && request.auth.uid == uid;
+        allow write: if false;
+      }
+      match /friendRequests/{fromUid} {
+        allow read: if request.auth != null && request.auth.uid == uid;
+        allow write: if false;
+      }
+    }
+
+    match /friendCodes/{code} {
+      allow read: if false; // only the Cloud Functions need this, never the client directly
+      allow write: if false;
+    }
+  }
+}

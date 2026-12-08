@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_void">
+
+    <ImageButton
+        android:id="@+id/btnBack"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:layout_marginStart="@dimen/spacing_l"
+        android:layout_marginTop="@dimen/spacing_l"
+        android:background="@drawable/bg_header_button"
+        android:src="@drawable/ic_chevron_left"
+        android:padding="10dp"
+        android:contentDescription="@string/action_back"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <TextView
+        android:id="@+id/screenTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/spacing_m"
+        android:text="@string/settings_title"
+        android:textAllCaps="true"
+        android:textColor="@color/text_primary"
+        android:textSize="@dimen/text_title"
+        android:textStyle="bold"
+        app:layout_constraintTop_toTopOf="@id/btnBack"
+        app:layout_constraintStart_toEndOf="@id/btnBack" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/spacing_m"
+        android:text="@string/settings_subtitle"
+        android:textColor="@color/text_secondary"
+        android:textSize="@dimen/text_caption"
+        app:layout_constraintTop_toBottomOf="@id/screenTitle"
+        app:layout_constraintStart_toEndOf="@id/btnBack" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintTop_toBottomOf="@id/btnBack"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/spacing_l">
+
+            <!-- AUDIO -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/bg_stat_row"
+                android:padding="@dimen/spacing_m">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+                    <ImageView android:layout_width="18dp" android:layout_height="18dp"
+                        android:src="@drawable/ic_settings" app:tint="@color/brand_secondary"
+                        android:contentDescription="@null" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/spacing_s"
+                        android:text="@string/settings_audio" android:textAllCaps="true"
+                        android:textColor="@color/text_primary" android:textStyle="bold"
+                        android:textSize="@dimen/text_subtitle" />
+                </LinearLayout>
+
+                <TextView style="@style/Text.Body" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text="@string/settings_music"
+                    android:layout_marginTop="@dimen/spacing_s" />
+                <com.google.android.material.slider.Slider
+                    android:id="@+id/musicSlider"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:thumbColor="@color/brand_secondary"
+                    app:trackColorActive="@color/brand_secondary"
+                    android:valueFrom="0" android:valueTo="1" android:stepSize="0.05" />
+
+                <TextView style="@style/Text.Body" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text="@string/settings_sfx" />
+                <com.google.android.material.slider.Slider
+                    android:id="@+id/sfxSlider"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:thumbColor="@color/brand_secondary"
+                    app:trackColorActive="@color/brand_secondary"
+                    android:valueFrom="0" android:valueTo="1" android:stepSize="0.05" />
+
+                <View android:layout_width="match_parent" android:layout_height="1dp"
+                    android:background="@color/divider" android:layout_marginVertical="@dimen/spacing_s" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+                    <TextView android:layout_width="0dp" android:layout_weight="1"
+                        android:layout_height="wrap_content" android:text="Mute All"
+                        android:textColor="@color/text_primary" android:textSize="@dimen/text_body" />
+                    <com.google.android.material.switchmaterial.SwitchMaterial
+                        android:id="@+id/muteSwitch"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:thumbTint="@color/brand_secondary" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- GAMEPLAY -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/bg_stat_row"
+                android:padding="@dimen/spacing_m"
+                android:layout_marginTop="@dimen/spacing_m">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+                    <ImageView android:layout_width="18dp" android:layout_height="18dp"
+                        android:src="@drawable/ic_dash" app:tint="@color/brand_primary"
+                        android:contentDescription="@null" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/spacing_s"
+                        android:text="@string/settings_gameplay" android:textAllCaps="true"
+                        android:textColor="@color/text_primary" android:textStyle="bold"
+                        android:textSize="@dimen/text_subtitle" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginTop="@dimen/spacing_s">
+                    <TextView android:layout_width="0dp" android:layout_weight="1"
+                        android:layout_height="wrap_content" android:text="@string/settings_haptics"
+                        android:textColor="@color/text_primary" android:textSize="@dimen/text_body" />
+                    <com.google.android.material.switchmaterial.SwitchMaterial
+                        android:id="@+id/hapticsSwitch"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:thumbTint="@color/brand_primary" />
+                </LinearLayout>
+
+                <TextView style="@style/Text.Body" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text="@string/settings_sensitivity"
+                    android:layout_marginTop="@dimen/spacing_s" />
+                <com.google.android.material.slider.Slider
+                    android:id="@+id/sensitivitySlider"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:thumbColor="@color/brand_primary"
+                    app:trackColorActive="@color/brand_primary"
+                    android:valueFrom="0.5" android:valueTo="2.0" android:stepSize="0.1" />
+
+                <TextView style="@style/Text.Body" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text="@string/settings_difficulty"
+                    android:layout_marginTop="@dimen/spacing_s" />
+                <com.google.android.material.button.MaterialButtonToggleGroup
+                    android:id="@+id/difficultyGroup"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:singleSelection="true">
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/diffEasy" style="@style/Widget.HeyNoob.Button.Secondary"
+                        android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                        android:textSize="@dimen/text_caption" android:text="Easy" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/diffNormal" style="@style/Widget.HeyNoob.Button.Secondary"
+                        android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                        android:textSize="@dimen/text_caption" android:text="Normal" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/diffHard" style="@style/Widget.HeyNoob.Button.Secondary"
+                        android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                        android:textSize="@dimen/text_caption" android:text="Hard" />
+                </com.google.android.material.button.MaterialButtonToggleGroup>
+            </LinearLayout>
+
+            <!-- GRAPHICS -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/bg_stat_row"
+                android:padding="@dimen/spacing_m"
+                android:layout_marginTop="@dimen/spacing_m">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+                    <ImageView android:layout_width="18dp" android:layout_height="18dp"
+                        android:src="@drawable/ic_globe" app:tint="@color/stat_globe"
+                        android:contentDescription="@null" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/spacing_s"
+                        android:text="@string/settings_graphics" android:textAllCaps="true"
+                        android:textColor="@color/text_primary" android:textStyle="bold"
+                        android:textSize="@dimen/text_subtitle" />
+                </LinearLayout>
+
+                <com.google.android.material.button.MaterialButtonToggleGroup
+                    android:id="@+id/qualityGroup"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_s"
+                    app:singleSelection="true">
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/qLow" style="@style/Widget.HeyNoob.Button.Secondary"
+                        android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                        android:textSize="@dimen/text_caption" android:text="Low" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/qMed" style="@style/Widget.HeyNoob.Button.Secondary"
+                        android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                        android:textSize="@dimen/text_caption" android:text="Medium" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/qHigh" style="@style/Widget.HeyNoob.Button.Secondary"
+                        android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                        android:textSize="@dimen/text_caption" android:text="High" />
+                </com.google.android.material.button.MaterialButtonToggleGroup>
+            </LinearLayout>
+
+            <!-- Resets every setting on this screen back to GameSettings()
+                 defaults through the same SaveSystem setters used above,
+                 a real action, not decorative (see SettingsActivity.kt). -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnResetDefaults"
+                style="@style/Widget.HeyNoob.Button.Secondary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_l"
+                android:text="@string/settings_reset_defaults" />
+
+        </LinearLayout>
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

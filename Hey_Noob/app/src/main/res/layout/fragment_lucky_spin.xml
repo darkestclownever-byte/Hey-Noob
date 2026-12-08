@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/overlay_scrim">
+
+    <LinearLayout
+        android:layout_width="300dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="@dimen/spacing_l"
+        android:background="@drawable/bg_spin_panel">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/lucky_spin_title"
+            android:textColor="@color/status_warning"
+            android:textSize="@dimen/text_headline"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/spinSubtitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_xs"
+            android:layout_marginBottom="@dimen/spacing_m"
+            android:textColor="@color/text_secondary"
+            android:textSize="@dimen/text_body"
+            android:gravity="center"
+            tools:text="One free spin a day" />
+
+        <FrameLayout
+            android:layout_width="230dp"
+            android:layout_height="230dp">
+
+            <!-- Soft glow ring behind the wheel, purely decorative -->
+            <View
+                android:layout_width="230dp"
+                android:layout_height="230dp"
+                android:background="@drawable/bg_wheel_glow" />
+
+            <com.ultrahacker.heynoob.ui.menu.SpinWheelView
+                android:id="@+id/spinWheel"
+                android:layout_width="220dp"
+                android:layout_height="220dp"
+                android:layout_gravity="center" />
+
+            <!-- Center hub -->
+            <View
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:layout_gravity="center"
+                android:background="@drawable/bg_wheel_hub" />
+
+            <!-- Fixed pointer at the top; the wheel rotates underneath it. -->
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="16dp"
+                android:layout_gravity="top|center_horizontal"
+                android:layout_marginTop="2dp"
+                android:src="@drawable/ic_wheel_pointer"
+                android:contentDescription="@null" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/spinResult"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_m"
+            android:background="@drawable/bg_spin_result_pill"
+            android:paddingHorizontal="@dimen/spacing_m"
+            android:paddingVertical="6dp"
+            android:textColor="@color/brand_secondary"
+            android:textStyle="bold"
+            android:textSize="@dimen/text_subtitle"
+            android:visibility="gone"
+            tools:text="You won 250 coins!"
+            tools:visibility="visible" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSpin"
+            style="@style/Widget.HeyNoob.Button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_l"
+            android:text="@string/lucky_spin_button" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnWatchAdSpin"
+            style="@style/Widget.HeyNoob.Button.Secondary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_s"
+            android:text="@string/watch_ad_bonus_spin"
+            android:visibility="gone"
+            tools:visibility="visible" />
+
+        <TextView
+            android:id="@+id/spinCountdown"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_s"
+            android:textColor="@color/text_secondary"
+            android:textSize="@dimen/text_caption"
+            android:visibility="gone"
+            tools:text="Next spin in 18:32:14"
+            tools:visibility="visible" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSpinLater"
+            style="@style/Widget.HeyNoob.Button.Secondary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_s"
+            android:text="@string/daily_reward_later" />
+
+    </LinearLayout>
+</FrameLayout>
