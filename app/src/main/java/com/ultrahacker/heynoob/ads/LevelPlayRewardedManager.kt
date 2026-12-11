@@ -34,6 +34,7 @@ class LevelPlayRewardedManager(context: Context) {
     @Suppress("unused")
     private val appContext = context.applicationContext
     private val mainHandler = Handler(Looper.getMainLooper())
+    @Volatile private var sdkInitialized = false
     private var waitingRequest: ShowRequest? = null
     private var unavailableForActiveShow: (() -> Unit)? = null
     private var dismissedForActiveShow: (() -> Unit)? = null
@@ -81,7 +82,17 @@ class LevelPlayRewardedManager(context: Context) {
         })
     }
 
+    /** Called from LevelPlay's initialization-success callback. */
+    fun onSdkInitialized() {
+        sdkInitialized = true
+        loadAd()
+    }
+
     fun loadAd() {
+        if (!sdkInitialized) {
+            AppLogger.i("Rewarded ad load deferred until LevelPlay initialization completes")
+            return
+        }
         IronSource.loadRewardedVideo()
     }
 

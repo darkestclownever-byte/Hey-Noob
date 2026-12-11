@@ -17,6 +17,7 @@ class LevelPlayInterstitialManager(private val context: Context) {
     }
 
     private var completionsSinceLastShow = 0
+    @Volatile private var sdkInitialized = false
 
     init {
         IronSource.setLevelPlayInterstitialListener(object : LevelPlayInterstitialListener {
@@ -46,7 +47,17 @@ class LevelPlayInterstitialManager(private val context: Context) {
         })
     }
 
+    /** Called from LevelPlay's initialization-success callback. */
+    fun onSdkInitialized() {
+        sdkInitialized = true
+        loadAd()
+    }
+
     fun loadAd() {
+        if (!sdkInitialized) {
+            AppLogger.i("Interstitial ad load deferred until LevelPlay initialization completes")
+            return
+        }
         IronSource.loadInterstitial()
     }
 

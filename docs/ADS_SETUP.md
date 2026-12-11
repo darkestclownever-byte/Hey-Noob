@@ -29,8 +29,10 @@ migrating the app's ad APIs.
    - `Interstitial_Main`
    - `Banner_Bottom`
 5. Use LevelPlay's test tools/test device before production and confirm the
-   Unity Ads adapter is reported as verified. Watch Logcat for
-   `Unity/LevelPlay` and `LevelPlay` messages.
+   Unity Ads adapter is reported as verified. Ads are preloaded only after the
+   SDK initialization-success callback. Watch Logcat for `LevelPlay SDK
+   initialized`, `Unity/LevelPlay rewarded ad is ready`, or the no-fill/load
+   failure messages to identify whether initialization or inventory is failing.
 
 ## When ads are expected
 
