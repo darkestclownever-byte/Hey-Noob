@@ -154,7 +154,8 @@ class ShopActivity : AppCompatActivity() {
             onUnavailable = {
                 binding.btnWatchAdCoins.isEnabled = true
                 Toast.makeText(this, R.string.watch_ad_not_ready, Toast.LENGTH_SHORT).show()
-            }
+            },
+            onDismissed = { binding.btnWatchAdCoins.isEnabled = true }
         )
     }
 

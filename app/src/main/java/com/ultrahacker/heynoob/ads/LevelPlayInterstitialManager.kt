@@ -20,7 +20,9 @@ class LevelPlayInterstitialManager(private val context: Context) {
 
     init {
         IronSource.setLevelPlayInterstitialListener(object : LevelPlayInterstitialListener {
-            override fun onAdReady(adInfo: AdInfo?) {}
+            override fun onAdReady(adInfo: AdInfo?) {
+                AppLogger.i("Unity/LevelPlay interstitial ad is ready")
+            }
 
             override fun onAdLoadFailed(error: IronSourceError?) {
                 AppLogger.w("LevelPlay Interstitial ad failed to load: ${error?.errorMessage}")
@@ -56,8 +58,10 @@ class LevelPlayInterstitialManager(private val context: Context) {
 
         if (IronSource.isInterstitialReady()) {
             completionsSinceLastShow = 0
+            AppLogger.i("Showing LevelPlay interstitial after $SHOW_EVERY_N_COMPLETIONS completed levels")
             IronSource.showInterstitial(INTERSTITIAL_PLACEMENT_NAME)
         } else {
+            AppLogger.w("Interstitial not ready at level-completion threshold; requesting another load")
             loadAd()
         }
     }

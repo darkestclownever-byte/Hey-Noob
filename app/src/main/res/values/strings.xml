@@ -37,7 +37,8 @@
     <string name="watch_ad_free_coins">Watch Ad</string>
     <string name="watch_ad_coins_granted_fmt">+%1$d coins!</string>
     <string name="watch_ad_extra_life">Watch Ad (+1 Life)</string>
-    <string name="watch_ad_not_ready">Ad not ready yet, try again in a moment.</string>
+    <string name="watch_ad_loading">Getting an ad ready…</string>
+    <string name="watch_ad_not_ready">No ad is available right now. Please try again later.</string>
     <string name="challenge_daily_header">DAILY CHALLENGE</string>
     <string name="challenge_weekly_header">WEEKLY CHALLENGE</string>
     <string name="challenge_progress_fmt">%1$d / %2$d</string>

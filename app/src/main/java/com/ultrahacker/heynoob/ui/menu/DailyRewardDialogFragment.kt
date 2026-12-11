@@ -116,7 +116,8 @@ class DailyRewardDialogFragment : DialogFragment() {
                     android.widget.Toast.makeText(
                         requireContext(), R.string.watch_ad_not_ready, android.widget.Toast.LENGTH_SHORT
                     ).show()
-                }
+                },
+                onDismissed = { binding.btnWatchAdDouble.isEnabled = true }
             )
         }
     }
