@@ -28,6 +28,9 @@ dist/
 gen/
 out/
 
+# Node.js dependencies (install in CI with npm ci)
+functions/node_modules/
+
 # Logs
 *.log
 

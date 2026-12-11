@@ -49,7 +49,8 @@ class GameOverOverlayFragment : DialogFragment() {
                 onUnavailable = {
                     binding.btnWatchAdLife.isEnabled = true
                     Toast.makeText(requireContext(), R.string.watch_ad_not_ready, Toast.LENGTH_SHORT).show()
-                }
+                },
+                onDismissed = { binding.btnWatchAdLife.isEnabled = true }
             )
         }
 

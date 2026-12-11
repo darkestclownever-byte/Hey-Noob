@@ -106,7 +106,7 @@
         android:paddingBottom="96dp"
         android:scrollbars="none"
         app:layout_constraintTop_toBottomOf="@id/avatarCircle"
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/bannerContainer"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
@@ -565,13 +565,13 @@
         android:layout_width="64dp"
         android:layout_height="64dp"
         android:layout_marginStart="@dimen/spacing_l"
-        android:layout_marginBottom="@dimen/spacing_l"
+        android:layout_marginBottom="8dp"
         android:background="@drawable/bg_icon_circle"
         android:clickable="true"
         android:elevation="@dimen/elevation_fab"
         android:focusable="true"
         android:foreground="?attr/selectableItemBackground"
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/bannerContainer"
         app:layout_constraintStart_toStartOf="parent">
 
         <ImageView
@@ -594,13 +594,13 @@
         android:layout_width="64dp"
         android:layout_height="64dp"
         android:layout_marginEnd="@dimen/spacing_l"
-        android:layout_marginBottom="@dimen/spacing_l"
+        android:layout_marginBottom="8dp"
         android:background="@drawable/bg_icon_circle"
         android:clickable="true"
         android:elevation="@dimen/elevation_fab"
         android:focusable="true"
         android:foreground="?attr/selectableItemBackground"
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/bannerContainer"
         app:layout_constraintEnd_toEndOf="parent">
 
         <ImageView
@@ -617,5 +617,16 @@
             android:background="@drawable/bg_badge_dot"
             android:visibility="gone" />
     </FrameLayout>
+
+    <!-- Unity LevelPlay banner is shown here when an ad is available. -->
+    <FrameLayout
+        android:id="@+id/bannerContainer"
+        android:layout_width="0dp"
+        android:layout_height="50dp"
+        android:gravity="center"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

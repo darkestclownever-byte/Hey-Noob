@@ -61,16 +61,21 @@ gcc -std=c11 -D_POSIX_C_SOURCE=200809L -Iinclude -c src/hn_*.c
 
 ## Signing (release)
 
-Create a keystore and a `keystore.properties` (never commit it):
+No signing key or password is stored in the repository. Debug builds use the
+standard Android debug key. To sign a release build, provide all of these
+values through the environment (or equivalent Gradle project properties):
+
 ```
-storeFile=/path/to/upload.jks
-storePassword=...
-keyAlias=upload
-keyPassword=...
+RELEASE_STORE_FILE=/path/to/upload.jks
+RELEASE_STORE_PASSWORD=...
+RELEASE_KEY_ALIAS=upload
+RELEASE_KEY_PASSWORD=...
 ```
-Then wire a `signingConfigs.release` block in `app/build.gradle.kts` reading
-those values. After signing, compute your certificate's SHA-256 and paste it
-into `SecurityManager.EXPECTED_PROD_SHA256` (see [SECURITY.md](SECURITY.md)).
+
+If these values are absent, the release artifact is unsigned and is not ready
+for Play upload. After configuring the production key, compute its certificate
+SHA-256 and set the expected production hash in `SecurityManager` using a
+secure build-time configuration (see [SECURITY.md](SECURITY.md)).
 
 ## Regenerating content
 

@@ -17,9 +17,12 @@ class LevelPlayBannerManager {
     }
 
     private var bannerLayout: IronSourceBannerLayout? = null
+    private var activeContainer: ViewGroup? = null
 
     fun loadBanner(activity: Activity, container: ViewGroup) {
         destroyBanner()
+        activeContainer = container
+        container.visibility = android.view.View.GONE
 
         val banner = IronSource.createBanner(activity, ISBannerSize.BANNER)
         banner.levelPlayBannerListener = object : LevelPlayBannerListener {
@@ -27,6 +30,7 @@ class LevelPlayBannerManager {
                 AppLogger.i("LevelPlay Banner loaded successfully")
                 container.removeAllViews()
                 container.addView(banner)
+                container.visibility = android.view.View.VISIBLE
             }
 
             override fun onAdLoadFailed(error: IronSourceError?) {
@@ -44,9 +48,12 @@ class LevelPlayBannerManager {
     }
 
     fun destroyBanner() {
-        bannerLayout?.let {
-            IronSource.destroyBanner(it)
-            bannerLayout = null
+        bannerLayout?.let { IronSource.destroyBanner(it) }
+        bannerLayout = null
+        activeContainer?.let {
+            it.removeAllViews()
+            it.visibility = android.view.View.GONE
         }
+        activeContainer = null
     }
 }

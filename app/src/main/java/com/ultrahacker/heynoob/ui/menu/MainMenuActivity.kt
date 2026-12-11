@@ -190,6 +190,19 @@ class MainMenuActivity : AppCompatActivity() {
         overridePendingTransition(R.anim.fade_scale_in, android.R.anim.fade_out)
     }
 
+    override fun onStart() {
+        super.onStart()
+        val app = application as HeyNoobApp
+        lifecycleScope.launch {
+            app.saves.ready.first { it }
+            if (lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED) &&
+                !app.saves.isAdsRemoved()
+            ) {
+                app.bannerAds.loadBanner(this@MainMenuActivity, binding.bannerContainer)
+            }
+        }
+    }
+
     override fun onResume() {
         super.onResume()
         IronSource.onResume(this)
@@ -198,5 +211,10 @@ class MainMenuActivity : AppCompatActivity() {
     override fun onPause() {
         super.onPause()
         IronSource.onPause(this)
+    }
+
+    override fun onStop() {
+        (application as HeyNoobApp).bannerAds.destroyBanner()
+        super.onStop()
     }
 }

@@ -23,6 +23,7 @@ any existing game are used anywhere in this project.
 | Hidden traps, fake exits, surprise mechanics, checkpoints | ✅ |
 | Death counter, timer, smooth controls, 60 FPS loop | ✅ |
 | Pause / restart / settings / sound + music controls | ✅ |
+| Unity Ads through LevelPlay (rewarded, interstitial, main-menu banner) | ✅ (requires Unity/LevelPlay dashboard setup; see `docs/ADS_SETUP.md`) |
 | Achievement system + progress saving (encrypted) | ✅ |
 | JSON + binary level formats, DLC / daily-challenge ready | ✅ |
 | Remote download: version check, resume, progress/speed/ETA, retry, SHA-256, auto-extract | ✅ |

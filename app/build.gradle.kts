@@ -7,6 +7,20 @@ plugins {
     id("com.google.firebase.crashlytics")
 }
 
+// Release signing is configured outside the repository. Debug builds use
+// Android's standard debug key; no keystore passwords belong in source.
+val releaseStoreFile = providers.gradleProperty("RELEASE_STORE_FILE")
+    .orElse(providers.environmentVariable("RELEASE_STORE_FILE")).orNull
+val releaseStorePassword = providers.gradleProperty("RELEASE_STORE_PASSWORD")
+    .orElse(providers.environmentVariable("RELEASE_STORE_PASSWORD")).orNull
+val releaseKeyAlias = providers.gradleProperty("RELEASE_KEY_ALIAS")
+    .orElse(providers.environmentVariable("RELEASE_KEY_ALIAS")).orNull
+val releaseKeyPassword = providers.gradleProperty("RELEASE_KEY_PASSWORD")
+    .orElse(providers.environmentVariable("RELEASE_KEY_PASSWORD")).orNull
+val releaseSigningConfigured = listOf(
+    releaseStoreFile, releaseStorePassword, releaseKeyAlias, releaseKeyPassword
+).all { !it.isNullOrBlank() }
+
 android {
     namespace = "com.ultrahacker.heynoob"
     compileSdk = 36
@@ -53,11 +67,13 @@ android {
     }
 
     signingConfigs {
-        create("customSigning") {
-            storeFile = file("D:/Signature key/Ultraloader_signature")
-            storePassword = "Ultra@8423"
-            keyAlias = "ultraloader"
-            keyPassword = "Ultra@8423"
+        if (releaseSigningConfigured) {
+            create("release") {
+                storeFile = file(releaseStoreFile!!)
+                storePassword = releaseStorePassword
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
+            }
         }
     }
 
@@ -66,7 +82,6 @@ android {
             isMinifyEnabled = false
             isDebuggable = true
             buildConfigField("boolean", "ENABLE_VERIFICATION_LOGS", "true")
-            signingConfig = signingConfigs.getByName("customSigning")
         }
         release {
             isMinifyEnabled = true
@@ -77,7 +92,9 @@ android {
                 "proguard-rules.pro"
             )
             buildConfigField("boolean", "ENABLE_VERIFICATION_LOGS", "false")
-            signingConfig = signingConfigs.getByName("customSigning")
+            if (releaseSigningConfigured) {
+                signingConfig = signingConfigs.getByName("release")
+            }
         }
     }
 
@@ -173,8 +190,9 @@ dependencies {
     // AdMob (Rewarded Ads)
 //    implementation("com.google.android.gms:play-services-ads:23.3.0")
     // LevelPlay (ironSource / Unity Ads)
-    implementation("com.ironsource.sdk:mediationsdk:8.6.0")
-    implementation("com.unity3d.ads:unity-ads:4.13.2")
+    implementation("com.unity3d.ads-mediation:mediation-sdk:8.6.0")
+    implementation("com.unity3d.ads-mediation:unityads-adapter:4.3.64")
+    implementation("com.unity3d.ads:unity-ads:4.16.6")
 
     // Analytics / Crash (interfaces only; no-op by default)
 //    implementation("androidx.metrics:metrics-performance:1.0.0-beta02")
