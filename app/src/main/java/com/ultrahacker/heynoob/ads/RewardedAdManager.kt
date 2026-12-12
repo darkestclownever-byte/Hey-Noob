@@ -2,28 +2,26 @@ package com.ultrahacker.heynoob.ads
 
 import android.app.Activity
 
-/**
- * LevelPlay Rewarded Ad Manager compatibility wrapper
- */
-class RewardedAdManager(private val levelPlayManager: LevelPlayRewardedManager) {
+/** Compatibility wrapper around the direct Google Mobile Ads rewarded manager. */
+class RewardedAdManager(private val googleManager: GoogleRewardedManager) {
 
     companion object {
-        const val AD_REWARD_COINS = LevelPlayRewardedManager.AD_REWARD_COINS
+        const val AD_REWARD_COINS = GoogleRewardedManager.AD_REWARD_COINS
     }
 
     fun loadAd() {
-        levelPlayManager.loadAd()
+        googleManager.loadAd()
     }
 
-    fun isReady(): Boolean = levelPlayManager.isReady()
+    fun isReady(): Boolean = googleManager.isReady()
 
     fun showAd(
         activity: Activity,
-        placementName: String = LevelPlayRewardedManager.PLACEMENT_REWARDED_COINS,
+        placementName: String = GoogleRewardedManager.PLACEMENT_REWARDED_COINS,
         onReward: (Any?) -> Unit,
         onUnavailable: () -> Unit = {}
     ) {
-        levelPlayManager.showAd(
+        googleManager.showAd(
             activity = activity,
             placementName = placementName,
             onReward = { onReward(null) },

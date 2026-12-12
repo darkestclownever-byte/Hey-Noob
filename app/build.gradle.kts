@@ -17,9 +17,8 @@ val releaseKeyAlias = providers.gradleProperty("RELEASE_KEY_ALIAS")
     .orElse(providers.environmentVariable("RELEASE_KEY_ALIAS")).orNull
 val releaseKeyPassword = providers.gradleProperty("RELEASE_KEY_PASSWORD")
     .orElse(providers.environmentVariable("RELEASE_KEY_PASSWORD")).orNull
-// The fallback is derived from the AdMob app link shared for Hey! Noob;
-// confirm it matches App settings. Override with -PADMOB_APP_ID=... or
-// ADMOB_APP_ID if AdMob shows a different App ID.
+// Release variants keep the real AdMob App ID (override with -PADMOB_APP_ID
+// or ADMOB_APP_ID). Debug variants use Google's demo App ID for safe testing.
 val testAdmobAppId = "ca-app-pub-3940256099942544~3347511713"
 val defaultAdmobAppId = "ca-app-pub-3901036071374593~9152353247"
 val configuredAdmobAppId = providers.gradleProperty("ADMOB_APP_ID")
@@ -102,6 +101,7 @@ android {
         debug {
             isMinifyEnabled = false
             isDebuggable = true
+            manifestPlaceholders["ADMOB_APP_ID"] = testAdmobAppId
             buildConfigField("boolean", "ENABLE_VERIFICATION_LOGS", "true")
         }
         release {

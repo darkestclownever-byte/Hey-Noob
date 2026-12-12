@@ -16,12 +16,11 @@ import com.ultrahacker.heynoob.security.SecurityManager.IntegrityLevel
 import com.ultrahacker.heynoob.leaderboard.LeaderboardManager
 import com.google.firebase.FirebaseApp
 import com.google.firebase.crashlytics.FirebaseCrashlytics
-import com.ultrahacker.heynoob.ads.LevelPlayBannerManager
-import com.ultrahacker.heynoob.ads.LevelPlayInterstitialManager
-import com.ultrahacker.heynoob.ads.LevelPlayRewardedManager
+import com.ultrahacker.heynoob.ads.GoogleBannerManager
+import com.ultrahacker.heynoob.ads.GoogleInterstitialManager
+import com.ultrahacker.heynoob.ads.GoogleRewardedManager
+import com.google.android.gms.ads.MobileAds
 import com.ultrahacker.heynoob.remoteconfig.RemoteConfigManager
-import com.ironsource.mediationsdk.IronSource
-import com.ironsource.mediationsdk.sdk.InitializationListener
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -65,17 +64,17 @@ class HeyNoobApp : Application() {
         private set
     lateinit var events: com.ultrahacker.heynoob.live.FirestoreEventsFeed
         private set
-    lateinit var rewardedAds: LevelPlayRewardedManager
+    lateinit var rewardedAds: GoogleRewardedManager
         private set
-    lateinit var interstitialAds: LevelPlayInterstitialManager
+    lateinit var interstitialAds: GoogleInterstitialManager
         private set
-    lateinit var bannerAds: LevelPlayBannerManager
+    lateinit var bannerAds: GoogleBannerManager
         private set
 
     lateinit var remoteConfig: RemoteConfigManager
         private set
 
-    /** True only after LevelPlay reports SDK initialization success. */
+    /** True only after Google Mobile Ads initialization completes. */
     val adsInitialized = MutableStateFlow(false)
 
     override fun onCreate() {
@@ -96,28 +95,21 @@ class HeyNoobApp : Application() {
         AppLogger.i("Application startup begin")
         FirebaseApp.initializeApp(this)
 
-        // Register listeners before initializing LevelPlay, then preload only
-        // after its initialization callback. Loading immediately after init is
-        // a race: the SDK can still be fetching its app/network configuration,
-        // leaving every placement unavailable for the whole session.
-        // The rewarded manager registers LevelPlay's manual-load listener
-        // before SDK initialization and explicitly requests inventory.
-        rewardedAds = LevelPlayRewardedManager(this)
-        interstitialAds = LevelPlayInterstitialManager(this)
-        bannerAds = com.ultrahacker.heynoob.ads.LevelPlayBannerManager()
+        // Temporary direct AdMob testing: LevelPlay/Unity initialization is
+        // deliberately disabled. All formats use Google's official test units.
+        rewardedAds = GoogleRewardedManager(this)
+        interstitialAds = GoogleInterstitialManager(this)
+        bannerAds = GoogleBannerManager()
 
-        IronSource.init(this, LEVELPLAY_APP_KEY, object : InitializationListener {
-            override fun onInitializationComplete() {
-                AppLogger.i("LevelPlay SDK initialized; preloading ads")
-                adsInitialized.value = true
-                rewardedAds.onSdkInitialized()
-                interstitialAds.onSdkInitialized()
+        MobileAds.initialize(this) { status ->
+            val adapters = status.adapterStatusMap.entries.joinToString { (name, state) ->
+                "$name=${state.initializationState}"
             }
-        },
-            IronSource.AD_UNIT.REWARDED_VIDEO,
-            IronSource.AD_UNIT.INTERSTITIAL,
-            IronSource.AD_UNIT.BANNER
-        )
+            AppLogger.i("Google Mobile Ads initialized; adapters: $adapters")
+            adsInitialized.value = true
+            rewardedAds.loadAd()
+            interstitialAds.onSdkInitialized()
+        }
 
         val crashlytics = FirebaseCrashlytics.getInstance()
         crashlytics.setCustomKey("version_name", BuildConfig.VERSION_NAME)
@@ -234,9 +226,6 @@ class HeyNoobApp : Application() {
     }
 
     companion object {
-        /** LevelPlay (ironSource) App Key */
-        const val LEVELPLAY_APP_KEY = "28bb50785" // Replace with real LevelPlay App Key if different
-
         @Volatile private var instance: HeyNoobApp? = null
 
         fun get(): HeyNoobApp =

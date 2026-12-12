@@ -11,7 +11,6 @@ import androidx.core.view.WindowCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import com.ironsource.mediationsdk.IronSource
 import com.ultrahacker.heynoob.analytics.events.AnalyticsEvent
 import com.ultrahacker.heynoob.content.LevelCatalog
 import com.ultrahacker.heynoob.databinding.ActivityGameBinding
@@ -294,13 +293,11 @@ class GameActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        IronSource.onResume(this)
         surface.onResume()
         GameEngine.resume()
     }
 
     override fun onPause() {
-        IronSource.onPause(this)
         GameEngine.pause()
         GameEngine.clearButtons()
         surface.onPause()
