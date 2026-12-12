@@ -423,23 +423,14 @@ class SaveSystem(private val context: Context) {
         return (daysSinceEpoch(last) + 1) * 86_400_000L
     }
 
-    /** Picks a reward by weight and applies it (coins added, or a skin
-     * unlocked if the reward is a skin slice and the player doesn't already
-     * own it -- re-rolls to a coin reward if they do, so a spin never
-     * "wastes" a slot on something already owned). Returns the reward that
-     * was actually granted. Null if already spun today. */
-    /** Picks a reward by weight and applies it (coins added, or -- for a
-     * cosmetic slice -- a random not-yet-owned item of that type unlocked).
-     * A cosmetic slice re-rolls onto the best coin-only slice if the player
-     * already owns every item of that type, so a spin never "wastes" a
-     * slot on something already owned. Returns the reward that was
-     * actually granted, with its label filled in for cosmetic slices
-     * (e.g. "Top Hat!" instead of the generic "Hat!" table label) so the
-     * result text and wheel don't need their own catalog lookups. Null if
-     * already spun today. */
+    /** Roll and grant the daily spin reward. Cosmetic slices are resolved
+     * to a specific not-yet-owned item; if every item of that type is owned,
+     * the roll falls back to a coin reward. Null if already spun today. */
     fun spin(): SpinReward? {
         if (!canSpin()) return null
-        return rollAndGrantSpinReward(updateSpinTimestamp = true)
+        val reward = rollSpinReward()
+        grantSpinReward(reward, updateSpinTimestamp = true)
+        return reward
     }
 
     /** Mark a bonus spin as earned. The reward is intentionally not rolled
@@ -450,84 +441,93 @@ class SaveSystem(private val context: Context) {
         prefs.edit().putBoolean(pendingAdSpinKey(currentUid), true).commit()
     }
 
-    fun hasPendingAdSpin(): Boolean = prefs.getBoolean(pendingAdSpinKey(currentUid), false)
+    fun hasPendingAdSpin(): Boolean =
+        prefs.getBoolean(pendingAdSpinKey(currentUid), false) ||
+            prefs.contains(pendingAdSpinRewardKey(currentUid))
 
-    /** Consume the pending entitlement, then callers may roll the wheel. */
-    fun consumePendingAdSpin(): Boolean = synchronized(prefs) {
-        val key = pendingAdSpinKey(currentUid)
-        if (!prefs.getBoolean(key, false)) return@synchronized false
+    /** Roll once on Lucky Spin screen entry, but hold the prize unclaimed
+     * until the player taps Claim. Reopening the screen returns the same
+     * prepared result rather than rolling a second time. */
+    fun preparePendingAdSpin(): SpinReward? = synchronized(prefs) {
+        val uid = currentUid
+        val resultKey = pendingAdSpinRewardKey(uid)
+        prefs.getString(resultKey, null)?.let { json ->
+            return@synchronized runCatching { gson.fromJson(json, SpinReward::class.java) }.getOrNull()
+        }
+
+        val pendingKey = pendingAdSpinKey(uid)
+        if (!prefs.getBoolean(pendingKey, false)) return@synchronized null
+
+        val reward = rollSpinReward()
+        prefs.edit()
+            .putString(resultKey, gson.toJson(reward))
+            .remove(pendingKey)
+            .commit()
+        reward
+    }
+
+    /** Apply the already displayed bonus-wheel result only after Claim. */
+    fun claimPendingAdSpinReward(): SpinReward? = synchronized(prefs) {
+        val key = pendingAdSpinRewardKey(currentUid)
+        val json = prefs.getString(key, null) ?: return@synchronized null
+        val reward = runCatching { gson.fromJson(json, SpinReward::class.java) }.getOrNull()
+            ?: return@synchronized null
+        grantSpinReward(reward, updateSpinTimestamp = false)
         prefs.edit().remove(key).commit()
-        true
+        reward
     }
 
     private fun pendingAdSpinKey(uid: String?): String = "pending_ad_spin:${uid ?: "guest"}"
+    private fun pendingAdSpinRewardKey(uid: String?): String = "pending_ad_spin_reward:${uid ?: "guest"}"
 
-    /** Bonus spin reward; unlike [spin], this does not touch [lastLuckySpinMs]. */
-    fun spinFromAd(): SpinReward = rollAndGrantSpinReward(updateSpinTimestamp = false)
-
-    private fun rollAndGrantSpinReward(updateSpinTimestamp: Boolean): SpinReward {
+    private fun rollSpinReward(): SpinReward {
         val roll = rng.nextInt(100)
         var acc = 0
         var chosen = SPIN_REWARDS.last()
-        for (r in SPIN_REWARDS) {
-            acc += r.weight
-            if (roll < acc) { chosen = r; break }
+        for (reward in SPIN_REWARDS) {
+            acc += reward.weight
+            if (roll < acc) { chosen = reward; break }
         }
         val progress = _progress.value
+        val cosmeticType = chosen.cosmeticType ?: return chosen
 
-        var finalReward = chosen
-        var grantedCosmeticId: String? = null
-        var grantedCosmeticType: CosmeticType? = null
-
-        val cosmeticType = chosen.cosmeticType
-        if (cosmeticType != null) {
-            val ownedIds = when (cosmeticType) {
-                CosmeticType.SKIN -> progress.unlockedSkins
-                CosmeticType.HAT -> progress.unlockedHats
-                CosmeticType.THEME -> progress.unlockedThemes
-                CosmeticType.TRAIL -> progress.unlockedTrails
-            }
-            val allIds = when (cosmeticType) {
-                CosmeticType.SKIN -> com.ultrahacker.heynoob.shop.SkinCatalog.all().map { it.id }.filter { it != "default" }
-                CosmeticType.HAT -> com.ultrahacker.heynoob.shop.HatCatalog.all().map { it.id }.filter { it != "none" }
-                CosmeticType.THEME -> com.ultrahacker.heynoob.shop.ThemeCatalog.all().map { it.id }.filter { it != "default" }
-                CosmeticType.TRAIL -> com.ultrahacker.heynoob.shop.TrailCatalog.all().map { it.id }.filter { it != "none" }
-            }
-            val unowned = allIds.filterNot { it in ownedIds }
-            if (unowned.isEmpty()) {
-                // Already own everything of this type -- re-roll onto the best coin-only slice.
-                finalReward = SPIN_REWARDS.filter { it.cosmeticType == null }.maxByOrNull { it.coins }!!
-            } else {
-                grantedCosmeticId = unowned.random(rng)
-                grantedCosmeticType = cosmeticType
-                finalReward = finalReward.copy(label = cosmeticName(cosmeticType, grantedCosmeticId))
-            }
+        val ownedIds = when (cosmeticType) {
+            CosmeticType.SKIN -> progress.unlockedSkins
+            CosmeticType.HAT -> progress.unlockedHats
+            CosmeticType.THEME -> progress.unlockedThemes
+            CosmeticType.TRAIL -> progress.unlockedTrails
         }
+        val allIds = when (cosmeticType) {
+            CosmeticType.SKIN -> com.ultrahacker.heynoob.shop.SkinCatalog.all().map { it.id }.filter { it != "default" }
+            CosmeticType.HAT -> com.ultrahacker.heynoob.shop.HatCatalog.all().map { it.id }.filter { it != "none" }
+            CosmeticType.THEME -> com.ultrahacker.heynoob.shop.ThemeCatalog.all().map { it.id }.filter { it != "default" }
+            CosmeticType.TRAIL -> com.ultrahacker.heynoob.shop.TrailCatalog.all().map { it.id }.filter { it != "none" }
+        }
+        val unowned = allIds.filterNot { it in ownedIds }
+        if (unowned.isEmpty()) {
+            return SPIN_REWARDS.filter { it.cosmeticType == null }.maxByOrNull { it.coins }!!
+        }
+        val id = unowned.random(rng)
+        return chosen.copy(label = cosmeticName(cosmeticType, id), cosmeticId = id)
+    }
 
-        _progress.update {
-            var p = it.copy(
-                coins = it.coins + finalReward.coins,
-                lastLuckySpinMs = if (updateSpinTimestamp) System.currentTimeMillis() else it.lastLuckySpinMs
+    private fun grantSpinReward(reward: SpinReward, updateSpinTimestamp: Boolean) {
+        _progress.update { progress ->
+            var updated = progress.copy(
+                coins = progress.coins + reward.coins,
+                lastLuckySpinMs = if (updateSpinTimestamp) System.currentTimeMillis() else progress.lastLuckySpinMs
             )
-            // Re-declared as locals inside the lambda (not read from the
-            // outer var directly) so the null-check below smart-casts
-            // cleanly -- Kotlin won't smart-cast a captured outer var's
-            // value across a closure boundary, which is what caused the
-            // 'when' exhaustiveness compile error here before.
-            val id = grantedCosmeticId
-            val type = grantedCosmeticType
-            if (id != null && type != null) {
-                p = when (type) {
-                    CosmeticType.SKIN -> p.copy(unlockedSkins = p.unlockedSkins + id)
-                    CosmeticType.HAT -> p.copy(unlockedHats = p.unlockedHats + id)
-                    CosmeticType.THEME -> p.copy(unlockedThemes = p.unlockedThemes + id)
-                    CosmeticType.TRAIL -> p.copy(unlockedTrails = p.unlockedTrails + id)
-                }
+            val id = reward.cosmeticId
+            when (reward.cosmeticType) {
+            CosmeticType.SKIN -> if (id != null) updated = updated.copy(unlockedSkins = (updated.unlockedSkins + id).distinct())
+            CosmeticType.HAT -> if (id != null) updated = updated.copy(unlockedHats = (updated.unlockedHats + id).distinct())
+            CosmeticType.THEME -> if (id != null) updated = updated.copy(unlockedThemes = (updated.unlockedThemes + id).distinct())
+            CosmeticType.TRAIL -> if (id != null) updated = updated.copy(unlockedTrails = (updated.unlockedTrails + id).distinct())
+                null -> Unit
             }
-            p
+            updated
         }
         storeProgress()
-        return finalReward
     }
 
     private fun cosmeticName(type: CosmeticType?, id: String): String = when (type) {
@@ -540,7 +540,7 @@ class SaveSystem(private val context: Context) {
 
     enum class CosmeticType { SKIN, HAT, THEME, TRAIL }
 
-    data class SpinReward(val label: String, val coins: Int, val weight: Int, val cosmeticType: CosmeticType? = null)
+    data class SpinReward(val label: String, val coins: Int, val weight: Int, val cosmeticType: CosmeticType? = null, val cosmeticId: String? = null)
 
     // ============================================================
     // Daily Rewards

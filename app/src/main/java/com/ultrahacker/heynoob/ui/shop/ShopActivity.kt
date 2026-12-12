@@ -11,6 +11,7 @@ import androidx.core.view.isVisible
 import com.google.android.material.tabs.TabLayout
 import com.ultrahacker.heynoob.HeyNoobApp
 import com.ultrahacker.heynoob.R
+import com.ultrahacker.heynoob.ads.RewardClaimDialog
 import com.ultrahacker.heynoob.databinding.ActivityShopBinding
 import com.ultrahacker.heynoob.shop.HatCatalog
 import com.ultrahacker.heynoob.shop.HatInfo
@@ -145,12 +146,16 @@ class ShopActivity : AppCompatActivity() {
         app.rewardedAds.showAd(
             activity = this,
             onReward = {
-                app.saves.addCoins(reward)
                 if (!isFinishing && !isDestroyed) {
-                    binding.btnWatchAdCoins.isEnabled = true
-                    Toast.makeText(
-                        this, getString(R.string.watch_ad_coins_granted_fmt, reward), Toast.LENGTH_SHORT
-                    ).show()
+                    val rewardLabel = getString(R.string.reward_claim_coins_fmt, reward)
+                    RewardClaimDialog.show(
+                        this,
+                        getString(R.string.reward_claim_prompt_fmt, rewardLabel)
+                    ) {
+                        app.saves.addCoins(reward)
+                        app.audio.playSfx("reward_win")
+                        if (!isFinishing && !isDestroyed) binding.btnWatchAdCoins.isEnabled = true
+                    }
                 }
             },
             onUnavailable = {

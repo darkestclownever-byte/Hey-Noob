@@ -9,6 +9,7 @@ import androidx.fragment.app.DialogFragment
 import com.ultrahacker.heynoob.HeyNoobApp
 import com.ultrahacker.heynoob.R
 import com.ultrahacker.heynoob.ads.GoogleRewardedManager
+import com.ultrahacker.heynoob.ads.RewardClaimDialog
 import com.ultrahacker.heynoob.databinding.FragmentGameOverBinding
 import com.ultrahacker.heynoob.engine.GameEngine
 
@@ -42,11 +43,15 @@ class GameOverOverlayFragment : DialogFragment() {
                 activity = requireActivity(),
                 placementName = GoogleRewardedManager.PLACEMENT_REWARDED_LIFE,
                 onReward = {
-                    GameEngine.grantExtraLife()
-                    context?.let {
-                        Toast.makeText(it, "+1 Extra Life Granted!", Toast.LENGTH_SHORT).show()
+                    if (isAdded) {
+                        RewardClaimDialog.show(
+                            requireActivity(),
+                            getString(R.string.reward_claim_prompt_fmt, getString(R.string.reward_claim_extra_life))
+                        ) {
+                            GameEngine.grantExtraLife()
+                            if (isAdded) dismissAllowingStateLoss()
+                        }
                     }
-                    if (isAdded) dismissAllowingStateLoss()
                 },
                 onUnavailable = {
                     _binding?.btnWatchAdLife?.isEnabled = true

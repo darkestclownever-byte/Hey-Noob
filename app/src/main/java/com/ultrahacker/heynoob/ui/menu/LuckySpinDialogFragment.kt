@@ -11,6 +11,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.ultrahacker.heynoob.HeyNoobApp
 import com.ultrahacker.heynoob.R
+import com.ultrahacker.heynoob.ads.RewardClaimDialog
 import com.ultrahacker.heynoob.databinding.FragmentLuckySpinBinding
 import com.ultrahacker.heynoob.save.SaveSystem
 import kotlinx.coroutines.delay
@@ -19,8 +20,8 @@ import kotlinx.coroutines.launch
 /**
  * Lucky Spin: one free weighted-random spin per calendar day, plus an
  * ad-earned bonus spin that is queued until the player opens this screen.
- * The reward is decided by SaveSystem before the wheel animates -- the
- * animation is cosmetic and lands on the already-granted reward.
+ * The wheel reveals the selected result; ad-earned prizes remain pending
+ * until the player explicitly taps Claim.
  *
  * Shows a live countdown to the next spin once today's has been used, on
  * the same persistent-timestamp pattern as DailyRewardDialogFragment (see
@@ -72,12 +73,11 @@ class LuckySpinDialogFragment : DialogFragment() {
         binding.btnWatchAdSpin.isEnabled = false
 
         val reward = if (bonusAdSpin) {
-            if (!saves.consumePendingAdSpin()) {
+            saves.preparePendingAdSpin() ?: run {
                 spinning = false
                 applyAvailability(saves, saves.canSpin())
                 return
             }
-            saves.spinFromAd()
         } else {
             saves.spin() ?: run {
                 spinning = false
@@ -85,19 +85,36 @@ class LuckySpinDialogFragment : DialogFragment() {
                 return
             }
         }
-        val targetIndex = SaveSystem.SPIN_REWARDS.indexOf(reward).coerceAtLeast(0)
+        val targetIndex = SaveSystem.SPIN_REWARDS.indexOfFirst {
+            it.cosmeticType == reward.cosmeticType && it.weight == reward.weight && it.coins == reward.coins
+        }.coerceAtLeast(0)
+        val rewardLabel = if (reward.cosmeticType != null) {
+            getString(R.string.lucky_spin_result_cosmetic_fmt, reward.label)
+        } else {
+            getString(R.string.lucky_spin_result_coins_fmt, reward.coins)
+        }
 
         binding.spinWheel.spinTo(targetIndex) {
             spinning = false
-            (requireActivity().application as HeyNoobApp).audio.playSfx("reward_win")
             binding.spinResult.visibility = View.VISIBLE
-            binding.spinResult.text = if (reward.cosmeticType != null) {
-                getString(R.string.lucky_spin_result_cosmetic_fmt, reward.label)
+            binding.spinResult.text = rewardLabel
+
+            if (bonusAdSpin) {
+                RewardClaimDialog.show(
+                    requireActivity(),
+                    getString(R.string.reward_claim_prompt_fmt, rewardLabel)
+                ) {
+                    if (saves.claimPendingAdSpinReward() != null) {
+                        (requireActivity().application as HeyNoobApp).audio.playSfx("reward_win")
+                    }
+                    applyAvailability(saves, saves.canSpin())
+                    startCountdownIfNeeded(saves)
+                }
             } else {
-                getString(R.string.lucky_spin_result_coins_fmt, reward.coins)
+                (requireActivity().application as HeyNoobApp).audio.playSfx("reward_win")
+                applyAvailability(saves, saves.canSpin())
+                startCountdownIfNeeded(saves)
             }
-            applyAvailability(saves, saves.canSpin())
-            startCountdownIfNeeded(saves)
         }
     }
 
