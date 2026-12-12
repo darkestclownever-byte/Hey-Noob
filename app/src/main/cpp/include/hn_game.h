@@ -116,6 +116,8 @@ void      hn_game_unload_level(void);
 
 void hn_game_pause(void);
 void hn_game_resume(void);
+/* Consume one attempt and restore a live player from GAMEOVER. */
+bool hn_game_grant_extra_life(void);
 void hn_game_restart_level(void);
 
 void hn_game_set_input(const hn_input_state *in);

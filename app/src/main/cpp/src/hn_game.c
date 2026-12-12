@@ -155,6 +155,22 @@ void hn_game_unload_level(void) {
 
 void hn_game_pause(void)   { g_game.state = HN_GS_PAUSED; hn_timer_pause(&g_game.timer, true); }
 void hn_game_resume(void)  { g_game.state = HN_GS_PLAYING; hn_timer_pause(&g_game.timer, false); }
+bool hn_game_grant_extra_life(void) {
+    if (!g_inited || !g_game.level || g_game.state != HN_GS_GAMEOVER ||
+        g_game.player.deaths <= 0) {
+        return false;
+    }
+
+    /* GAMEOVER is entered on the same frame as the final death, so the usual
+     * death animation/respawn path is no longer stepped. Rewind the native
+     * attempt count and explicitly restore the player at their checkpoint. */
+    g_game.player.deaths--;
+    hn_player_respawn(&g_game.player);
+    g_game.state = HN_GS_PLAYING;
+    hn_timer_pause(&g_game.timer, false);
+    g_game.render_needed = true;
+    return true;
+}
 void hn_game_restart_level(void) {
     int32_t lid = g_game.current_level_id;
     uint32_t seed = (uint32_t)lid * 2654435761u;
