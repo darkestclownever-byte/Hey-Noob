@@ -193,15 +193,19 @@ object GameEngine {
     }
 
     /**
-     * Called when the player watches a Rewarded Ad on the Game Over screen
-     * to claim +1 Extra Life. Decrements totalDeaths and resumes gameplay.
+     * Called only after the player claims the Game Over rewarded-ad reward.
+     * The native engine owns the authoritative death count and player state, so
+     * it must consume the attempt and respawn before Kotlin resumes ticking.
      */
     fun grantExtraLife() {
         runOnGl {
-            totalDeaths = maxOf(0, totalDeaths - 1)
-            NativeBridge.nativeResume()
-            state = GameState.PLAYING
+            if (!NativeBridge.nativeGrantExtraLife()) return@runOnGl
+            totalDeaths = NativeBridge.nativeDeaths()
+            levelCoins = NativeBridge.nativeLevelCoins()
+            elapsedTimeMs = NativeBridge.nativeTimeMs().toLong()
+            clearButtons()
             lastStepNanos = SystemClock.elapsedRealtimeNanos()
+            state = GameState.PLAYING
         }
     }
 

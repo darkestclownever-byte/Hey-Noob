@@ -20,6 +20,7 @@ internal object NativeBridge {
     external fun nativeUnloadLevel()
     external fun nativePause()
     external fun nativeResume()
+    external fun nativeGrantExtraLife(): Boolean
     external fun nativeRestart()
     external fun nativeStep(dt: Float)
     external fun nativeSetInput(blob: ByteArray)

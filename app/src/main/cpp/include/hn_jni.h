@@ -49,6 +49,7 @@ HN_API int32_t  hn_native_load_level_json(int32_t level_id, const char *json, in
 HN_API void     hn_native_unload_level(void);
 HN_API void     hn_native_pause(void);
 HN_API void     hn_native_resume(void);
+HN_API bool     hn_native_grant_extra_life(void);
 HN_API void     hn_native_restart(void);
 
 HN_API void     hn_native_set_input(const int8_t *blob, int32_t len);
