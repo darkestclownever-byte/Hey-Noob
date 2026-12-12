@@ -93,6 +93,11 @@ class LuckySpinDialogFragment : DialogFragment() {
         } else {
             getString(R.string.lucky_spin_result_coins_fmt, reward.coins)
         }
+        val claimLabel = if (reward.cosmeticType != null) {
+            reward.label
+        } else {
+            getString(R.string.reward_claim_coins_fmt, reward.coins)
+        }
 
         binding.spinWheel.spinTo(targetIndex) {
             spinning = false
@@ -102,7 +107,7 @@ class LuckySpinDialogFragment : DialogFragment() {
             if (bonusAdSpin) {
                 RewardClaimDialog.show(
                     requireActivity(),
-                    getString(R.string.reward_claim_prompt_fmt, rewardLabel)
+                    getString(R.string.reward_claim_prompt_fmt, claimLabel)
                 ) {
                     if (saves.claimPendingAdSpinReward() != null) {
                         (requireActivity().application as HeyNoobApp).audio.playSfx("reward_win")
