@@ -9,7 +9,7 @@ import com.ironsource.mediationsdk.IronSource
 import com.ironsource.mediationsdk.adunit.adapter.utility.AdInfo
 import com.ironsource.mediationsdk.logger.IronSourceError
 import com.ironsource.mediationsdk.model.Placement
-import com.ironsource.mediationsdk.sdk.LevelPlayRewardedVideoListener
+import com.ironsource.mediationsdk.sdk.LevelPlayRewardedVideoManualListener
 import com.ultrahacker.heynoob.R
 import com.ultrahacker.heynoob.logging.AppLogger
 import java.lang.ref.WeakReference
@@ -43,14 +43,17 @@ class LevelPlayRewardedManager(context: Context) {
     private var isEarned = false
 
     init {
-        IronSource.setLevelPlayRewardedVideoListener(object : LevelPlayRewardedVideoListener {
-            override fun onAdAvailable(adInfo: AdInfo?) {
+        // This manual listener both selects manual-load mode and receives
+        // the manual loader's onAdReady/onAdLoadFailed callbacks. It must be
+        // registered before IronSource.init() is called in HeyNoobApp.
+        IronSource.setLevelPlayRewardedVideoManualListener(object : LevelPlayRewardedVideoManualListener {
+            override fun onAdReady(adInfo: AdInfo?) {
                 AppLogger.i("LevelPlay rewarded ad is ready")
                 mainHandler.post { showWaitingRequestIfPossible() }
             }
 
-            override fun onAdUnavailable() {
-                AppLogger.w("LevelPlay rewarded ad unavailable (no fill or network not configured)")
+            override fun onAdLoadFailed(error: IronSourceError?) {
+                AppLogger.w("LevelPlay rewarded ad failed to load: ${error?.errorMessage}")
                 mainHandler.post { failWaitingRequest() }
             }
 
