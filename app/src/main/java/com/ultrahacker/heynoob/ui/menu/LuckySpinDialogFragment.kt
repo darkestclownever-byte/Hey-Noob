@@ -17,11 +17,10 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 /**
- * Lucky Spin: one free weighted-random coin spin per calendar day. The
- * reward is decided by SaveSystem.spin() *before* the wheel animates --
- * the spin animation is purely cosmetic, landing on whatever was already
- * granted, never the other way around (no client-side reward manipulation
- * via animation timing).
+ * Lucky Spin: one free weighted-random spin per calendar day, plus an
+ * ad-earned bonus spin that is queued until the player opens this screen.
+ * The reward is decided by SaveSystem before the wheel animates -- the
+ * animation is cosmetic and lands on the already-granted reward.
  *
  * Shows a live countdown to the next spin once today's has been used, on
  * the same persistent-timestamp pattern as DailyRewardDialogFragment (see
@@ -47,65 +46,81 @@ class LuckySpinDialogFragment : DialogFragment() {
         isCancelable = true
 
         val saves = (requireActivity().application as HeyNoobApp).saves
-        applyAvailability(saves, saves.canSpin())
-
         binding.btnSpin.setOnClickListener {
             if (spinning || !saves.canSpin()) return@setOnClickListener
-            spinning = true
-            // Disabled the instant the tap registers -- combined with
-            // SaveSystem.canSpin() being timestamp-based (not an in-memory
-            // flag), this is what stops rapid double-clicks, screen
-            // close/reopen, or logout/login from granting a second spin;
-            // canSpin() will say no regardless of what this dialog's own
-            // in-memory `spinning` flag thinks.
-            binding.btnSpin.isEnabled = false
-
-            val reward = saves.spin() ?: run { spinning = false; return@setOnClickListener }
-            val targetIndex = SaveSystem.SPIN_REWARDS.indexOf(reward).coerceAtLeast(0)
-
-            binding.spinWheel.spinTo(targetIndex) {
-                spinning = false
-                (requireActivity().application as HeyNoobApp).audio.playSfx("reward_win")
-                binding.spinResult.visibility = View.VISIBLE
-                binding.spinResult.text = if (reward.cosmeticType != null) {
-                    getString(R.string.lucky_spin_result_cosmetic_fmt, reward.label)
-                } else {
-                    getString(R.string.lucky_spin_result_coins_fmt, reward.coins)
-                }
-                binding.spinSubtitle.text = getString(R.string.lucky_spin_subtitle_used)
-                startCountdownIfNeeded(saves)
-            }
+            spinWheel(saves, bonusAdSpin = false)
         }
         binding.btnSpinLater.setOnClickListener { dismiss() }
         binding.btnWatchAdSpin.setOnClickListener { watchAdForBonusSpin(saves) }
 
-        startCountdownIfNeeded(saves)
+        // A completed ad only records an entitlement. Roll/grant the bonus
+        // when the player opens this screen, never from the ad callback.
+        if (saves.hasPendingAdSpin()) {
+            binding.btnSpin.isEnabled = false
+            binding.btnWatchAdSpin.isVisible = false
+            spinWheel(saves, bonusAdSpin = true)
+        } else {
+            applyAvailability(saves, saves.canSpin())
+            startCountdownIfNeeded(saves)
+        }
     }
 
-    /** Extra flat-amount coin bonus from a rewarded ad -- same
-     * [com.ultrahacker.heynoob.ads.RewardedAdManager.AD_REWARD_COINS]
-     * used by every other "Watch Ad" entry point (Shop, Daily Reward),
-     * not a spin -- deliberately does NOT roll the SPIN_REWARDS table or
-     * touch lastLuckySpinMs, so it can't interfere with the one free
-     * daily spin and can't hand out a bigger reward than the other ad
-     * buttons just because this screen happens to be a wheel. Can be
-     * tapped repeatedly, once per ad watched -- no daily cap on the
-     * SaveSystem side, only the friction of watching a full ad each time. */
+    private fun spinWheel(saves: SaveSystem, bonusAdSpin: Boolean) {
+        if (spinning) return
+        spinning = true
+        binding.btnSpin.isEnabled = false
+        binding.btnWatchAdSpin.isEnabled = false
+
+        val reward = if (bonusAdSpin) {
+            if (!saves.consumePendingAdSpin()) {
+                spinning = false
+                applyAvailability(saves, saves.canSpin())
+                return
+            }
+            saves.spinFromAd()
+        } else {
+            saves.spin() ?: run {
+                spinning = false
+                applyAvailability(saves, saves.canSpin())
+                return
+            }
+        }
+        val targetIndex = SaveSystem.SPIN_REWARDS.indexOf(reward).coerceAtLeast(0)
+
+        binding.spinWheel.spinTo(targetIndex) {
+            spinning = false
+            (requireActivity().application as HeyNoobApp).audio.playSfx("reward_win")
+            binding.spinResult.visibility = View.VISIBLE
+            binding.spinResult.text = if (reward.cosmeticType != null) {
+                getString(R.string.lucky_spin_result_cosmetic_fmt, reward.label)
+            } else {
+                getString(R.string.lucky_spin_result_coins_fmt, reward.coins)
+            }
+            applyAvailability(saves, saves.canSpin())
+            startCountdownIfNeeded(saves)
+        }
+    }
+
+    /** A completed ad queues one bonus spin. Its reward is not chosen or
+     * displayed until the player opens the Lucky Spin screen again. */
     private fun watchAdForBonusSpin(saves: SaveSystem) {
         if (spinning) return
         val app = requireActivity().application as HeyNoobApp
-        val bonusCoins = com.ultrahacker.heynoob.ads.RewardedAdManager.AD_REWARD_COINS
         binding.btnWatchAdSpin.isEnabled = false
         app.rewardedAds.showAd(
             activity = requireActivity(),
             onReward = {
-                saves.addCoins(bonusCoins)
-                app.audio.playSfx("reward_win")
+                saves.markPendingAdSpin()
                 _binding?.let { currentBinding ->
-                    currentBinding.btnWatchAdSpin.isEnabled = true
-                    currentBinding.spinResult.visibility = View.VISIBLE
-                    currentBinding.spinResult.text =
-                        getString(R.string.lucky_spin_result_coins_fmt, bonusCoins)
+                    currentBinding.btnWatchAdSpin.isEnabled = false
+                    currentBinding.btnWatchAdSpin.isVisible = false
+                    currentBinding.spinSubtitle.text =
+                        getString(R.string.lucky_spin_bonus_pending)
+                }
+                context?.let { context ->
+                    android.widget.Toast.makeText(
+                        context, R.string.lucky_spin_bonus_pending, android.widget.Toast.LENGTH_LONG
+                    ).show()
                 }
             },
             onUnavailable = {

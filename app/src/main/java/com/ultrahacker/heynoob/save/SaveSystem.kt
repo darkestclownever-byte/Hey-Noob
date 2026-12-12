@@ -442,13 +442,27 @@ class SaveSystem(private val context: Context) {
         return rollAndGrantSpinReward(updateSpinTimestamp = true)
     }
 
-    /** Bonus spin granted from watching a rewarded ad -- same reward table
-     * and granting logic as [spin], but deliberately does NOT touch
-     * [lastLuckySpinMs], so it never consumes or resets the player's one
-     * free daily spin. Callers are expected to have already confirmed the
-     * ad was watched to completion before calling this (see
-     * RewardedAdManager.showAd's onReward callback) -- this function
-     * itself has no concept of ads, it just always grants. */
+    /** Mark a bonus spin as earned. The reward is intentionally not rolled
+     * or granted here; it is redeemed only when the player next opens the
+     * Lucky Spin screen. Stored per account so leaving the screen or process
+     * restarting cannot discard a completed rewarded-ad entitlement. */
+    fun markPendingAdSpin() {
+        prefs.edit().putBoolean(pendingAdSpinKey(currentUid), true).commit()
+    }
+
+    fun hasPendingAdSpin(): Boolean = prefs.getBoolean(pendingAdSpinKey(currentUid), false)
+
+    /** Consume the pending entitlement, then callers may roll the wheel. */
+    fun consumePendingAdSpin(): Boolean = synchronized(prefs) {
+        val key = pendingAdSpinKey(currentUid)
+        if (!prefs.getBoolean(key, false)) return@synchronized false
+        prefs.edit().remove(key).commit()
+        true
+    }
+
+    private fun pendingAdSpinKey(uid: String?): String = "pending_ad_spin:${uid ?: "guest"}"
+
+    /** Bonus spin reward; unlike [spin], this does not touch [lastLuckySpinMs]. */
     fun spinFromAd(): SpinReward = rollAndGrantSpinReward(updateSpinTimestamp = false)
 
     private fun rollAndGrantSpinReward(updateSpinTimestamp: Boolean): SpinReward {
