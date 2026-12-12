@@ -194,6 +194,7 @@ class MainMenuActivity : AppCompatActivity() {
         super.onStart()
         val app = application as HeyNoobApp
         lifecycleScope.launch {
+            app.adsInitialized.first { it }
             app.saves.ready.first { it }
             if (lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED) &&
                 !app.saves.isAdsRemoved()

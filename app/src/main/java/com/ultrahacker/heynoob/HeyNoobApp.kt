@@ -21,6 +21,8 @@ import com.ultrahacker.heynoob.ads.LevelPlayInterstitialManager
 import com.ultrahacker.heynoob.ads.LevelPlayRewardedManager
 import com.ultrahacker.heynoob.remoteconfig.RemoteConfigManager
 import com.ironsource.mediationsdk.IronSource
+import com.ironsource.mediationsdk.sdk.InitializationListener
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -73,6 +75,9 @@ class HeyNoobApp : Application() {
     lateinit var remoteConfig: RemoteConfigManager
         private set
 
+    /** True only after LevelPlay reports SDK initialization success. */
+    val adsInitialized = MutableStateFlow(false)
+
     override fun onCreate() {
         super.onCreate()
 
@@ -91,20 +96,26 @@ class HeyNoobApp : Application() {
         AppLogger.i("Application startup begin")
         FirebaseApp.initializeApp(this)
 
-        // Initialize LevelPlay (ironSource) SDK
-        IronSource.init(
-            this,
-            LEVELPLAY_APP_KEY,
+        // Register listeners before initializing LevelPlay, then preload only
+        // after its initialization callback. Loading immediately after init is
+        // a race: the SDK can still be fetching its app/network configuration,
+        // leaving every placement unavailable for the whole session.
+        rewardedAds = LevelPlayRewardedManager(this)
+        interstitialAds = LevelPlayInterstitialManager(this)
+        bannerAds = com.ultrahacker.heynoob.ads.LevelPlayBannerManager()
+
+        IronSource.init(this, LEVELPLAY_APP_KEY, object : InitializationListener {
+            override fun onInitializationComplete() {
+                AppLogger.i("LevelPlay SDK initialized; preloading ads")
+                adsInitialized.value = true
+                rewardedAds.onSdkInitialized()
+                interstitialAds.onSdkInitialized()
+            }
+        },
             IronSource.AD_UNIT.REWARDED_VIDEO,
             IronSource.AD_UNIT.INTERSTITIAL,
             IronSource.AD_UNIT.BANNER
         )
-
-        rewardedAds = LevelPlayRewardedManager(this)
-        rewardedAds.loadAd()
-        interstitialAds = LevelPlayInterstitialManager(this)
-        interstitialAds.loadAd()
-        bannerAds = com.ultrahacker.heynoob.ads.LevelPlayBannerManager()
 
         val crashlytics = FirebaseCrashlytics.getInstance()
         crashlytics.setCustomKey("version_name", BuildConfig.VERSION_NAME)

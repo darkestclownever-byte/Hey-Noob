@@ -17,6 +17,13 @@ val releaseKeyAlias = providers.gradleProperty("RELEASE_KEY_ALIAS")
     .orElse(providers.environmentVariable("RELEASE_KEY_ALIAS")).orNull
 val releaseKeyPassword = providers.gradleProperty("RELEASE_KEY_PASSWORD")
     .orElse(providers.environmentVariable("RELEASE_KEY_PASSWORD")).orNull
+// Google demo App ID is for development only. Supply the real AdMob App ID
+// with -PADMOB_APP_ID=... or an ADMOB_APP_ID environment variable for release.
+val testAdmobAppId = "ca-app-pub-3940256099942544~3347511713"
+val admobAppId = providers.gradleProperty("ADMOB_APP_ID")
+    .orElse(providers.environmentVariable("ADMOB_APP_ID"))
+    .orElse(testAdmobAppId)
+    .get()
 val releaseSigningConfigured = listOf(
     releaseStoreFile, releaseStorePassword, releaseKeyAlias, releaseKeyPassword
 ).all { !it.isNullOrBlank() }
@@ -36,6 +43,7 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables { useSupportLibrary = true }
+        manifestPlaceholders["ADMOB_APP_ID"] = admobAppId
 
         externalNativeBuild {
             cmake {
@@ -187,12 +195,13 @@ dependencies {
     implementation("com.google.android.gms:play-services-auth:21.2.0")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.8.1")
 
-    // AdMob (Rewarded Ads)
-//    implementation("com.google.android.gms:play-services-ads:23.3.0")
-    // LevelPlay (ironSource / Unity Ads)
+    // LevelPlay mediation with Unity Ads and AdMob demand sources.
     implementation("com.unity3d.ads-mediation:mediation-sdk:8.6.0")
     implementation("com.unity3d.ads-mediation:unityads-adapter:4.3.64")
     implementation("com.unity3d.ads:unity-ads:4.16.6")
+    // Adapter 4.3.51 supports LevelPlay 8.6; it needs the matching GMA SDK.
+    implementation("com.unity3d.ads-mediation:admob-adapter:4.3.51")
+    implementation("com.google.android.gms:play-services-ads:24.3.0")
 
     // Analytics / Crash (interfaces only; no-op by default)
 //    implementation("androidx.metrics:metrics-performance:1.0.0-beta02")
@@ -216,4 +225,14 @@ dependencies {
 tasks.register<Copy>("installGradleWrapper") {
     from("/dev/null")
     into("gradle/wrapper")
+}
+
+tasks.configureEach {
+    if (name == "preReleaseBuild") {
+        doFirst {
+            check(admobAppId != testAdmobAppId) {
+                "Set the real AdMob App ID with -PADMOB_APP_ID=... before building a release."
+            }
+        }
+    }
 }
