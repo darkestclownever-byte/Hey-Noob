@@ -95,8 +95,8 @@ class HeyNoobApp : Application() {
         AppLogger.i("Application startup begin")
         FirebaseApp.initializeApp(this)
 
-        // Temporary direct AdMob testing: LevelPlay/Unity initialization is
-        // deliberately disabled. All formats use Google's official test units.
+        // Direct Google Mobile Ads inventory is active; LevelPlay/Unity
+        // initialization remains deliberately disabled.
         rewardedAds = GoogleRewardedManager(this)
         interstitialAds = GoogleInterstitialManager(this)
         bannerAds = GoogleBannerManager()
@@ -146,18 +146,18 @@ class HeyNoobApp : Application() {
         }
         downloads = DownloadManager(this, security)
         billing = BillingManager(this)
-        billing.onPurchaseCompleted = { productId ->
-            AppLogger.i("Granting reward for purchased product: $productId")
+        billing.onPurchaseCompleted = { productId, quantity ->
+            AppLogger.i("Granting reward for purchased product: $productId quantity=$quantity")
             analytics.track(com.ultrahacker.heynoob.analytics.events.AnalyticsEvent.IapPurchased(productId))
-            when (productId) {
-                "heynoob.coins.small" -> saves.addCoins(500, applyVipMultiplier = false)
-                "heynoob.coins.medium" -> saves.addCoins(1200, applyVipMultiplier = false)
-                "heynoob.coins.large" -> saves.addCoins(3000, applyVipMultiplier = false)
-                "heynoob.vip.monthly", "heynoob.vip.yearly" -> saves.setVip(true)
-                "heynoob.remove_ads" -> saves.setAdsRemoved(true)
-                "heynoob.premium_levels" -> saves.setPremiumUnlocked(true)
-                else -> AppLogger.w("Purchased product has no reward mapping: $productId")
-            }
+            applyStoreEntitlement(productId, quantity)
+        }
+        billing.onEntitlementRestored = { productId ->
+            AppLogger.i("Restoring entitlement for purchased product: $productId")
+            applyStoreEntitlement(productId)
+        }
+        billing.onVipStatusReconciled = { active ->
+            AppLogger.i("Play Billing reconciled VIP subscription active=$active")
+            saves.setVip(active)
         }
         analytics = Analytics(this)
         saves.analyticsHook = { achievementId ->
@@ -214,6 +214,22 @@ class HeyNoobApp : Application() {
         billing.start()
         downloads.start()
         AppLogger.i("Application startup complete")
+    }
+
+    private fun applyStoreEntitlement(productId: String, quantity: Int = 1) {
+        val safeQuantity = quantity.coerceAtLeast(1)
+        fun coinPack(amount: Int): Int =
+            (amount.toLong() * safeQuantity).coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
+
+        when (productId) {
+            "heynoob.coins.small" -> saves.addCoins(coinPack(500), applyVipMultiplier = false)
+            "heynoob.coins.medium" -> saves.addCoins(coinPack(1200), applyVipMultiplier = false)
+            "heynoob.coins.large" -> saves.addCoins(coinPack(3000), applyVipMultiplier = false)
+            "heynoob.vip.monthly", "heynoob.vip.yearly" -> saves.setVip(true)
+            "heynoob.remove_ads" -> saves.setAdsRemoved(true)
+            "heynoob.premium_levels" -> saves.setPremiumUnlocked(true)
+            else -> AppLogger.w("Purchased product has no reward mapping: $productId")
+        }
     }
 
     override fun onTerminate() {

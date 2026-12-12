@@ -11,12 +11,12 @@ import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback
 import com.ultrahacker.heynoob.logging.AppLogger
 import com.ultrahacker.heynoob.save.SaveSystem
 
-/** Direct Google Mobile Ads interstitial inventory. Uses Google's official test unit ID. */
+/** Direct Google Mobile Ads interstitial inventory. */
 class GoogleInterstitialManager(context: Context) {
 
     companion object {
         const val SHOW_EVERY_N_COMPLETIONS = 3
-        private const val TEST_INTERSTITIAL_AD_UNIT_ID = "ca-app-pub-3940256099942544/1033173712"
+        private const val INTERSTITIAL_AD_UNIT_ID = "ca-app-pub-3901036071374593/9960756624"
     }
 
     private val appContext = context.applicationContext
@@ -29,13 +29,13 @@ class GoogleInterstitialManager(context: Context) {
         isLoading = true
         InterstitialAd.load(
             appContext,
-            TEST_INTERSTITIAL_AD_UNIT_ID,
+            INTERSTITIAL_AD_UNIT_ID,
             AdRequest.Builder().build(),
             object : InterstitialAdLoadCallback() {
                 override fun onAdLoaded(ad: InterstitialAd) {
                     isLoading = false
                     interstitialAd = ad
-                    AppLogger.i("Google AdMob interstitial test ad loaded")
+                    AppLogger.i("Google AdMob interstitial ad loaded")
                 }
 
                 override fun onAdFailedToLoad(error: LoadAdError) {
@@ -57,7 +57,7 @@ class GoogleInterstitialManager(context: Context) {
 
         val ad = interstitialAd
         if (ad == null) {
-            AppLogger.i("Google AdMob interstitial test ad not ready at level-completion threshold")
+            AppLogger.i("Google AdMob interstitial ad not ready at level-completion threshold")
             loadAd()
             return
         }
@@ -74,7 +74,7 @@ class GoogleInterstitialManager(context: Context) {
                 loadAd()
             }
         }
-        AppLogger.i("Showing Google AdMob interstitial test ad after $SHOW_EVERY_N_COMPLETIONS completed levels")
+        AppLogger.i("Showing Google AdMob interstitial ad after $SHOW_EVERY_N_COMPLETIONS completed levels")
         ad.show(activity)
     }
 }

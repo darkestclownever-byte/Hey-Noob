@@ -15,14 +15,14 @@ import com.ultrahacker.heynoob.R
 import com.ultrahacker.heynoob.logging.AppLogger
 import java.lang.ref.WeakReference
 
-/** Direct Google Mobile Ads rewarded inventory. Uses Google's official test unit ID. */
+/** Direct Google Mobile Ads rewarded inventory. */
 class GoogleRewardedManager(context: Context) {
 
     companion object {
         const val AD_REWARD_COINS = 25
         const val PLACEMENT_REWARDED_COINS = "Rewarded_Coins"
         const val PLACEMENT_REWARDED_LIFE = "Rewarded_Life"
-        private const val TEST_REWARDED_AD_UNIT_ID = "ca-app-pub-3940256099942544/5224354917"
+        private const val REWARDED_AD_UNIT_ID = "ca-app-pub-3901036071374593/5114879192"
         private const val AD_READY_TIMEOUT_MS = 20_000L
     }
 
@@ -47,13 +47,13 @@ class GoogleRewardedManager(context: Context) {
         isLoading = true
         RewardedAd.load(
             appContext,
-            TEST_REWARDED_AD_UNIT_ID,
+            REWARDED_AD_UNIT_ID,
             AdRequest.Builder().build(),
             object : RewardedAdLoadCallback() {
                 override fun onAdLoaded(ad: RewardedAd) {
                     isLoading = false
                     rewardedAd = ad
-                    AppLogger.i("Google AdMob rewarded test ad loaded")
+                    AppLogger.i("Google AdMob rewarded ad loaded")
                     mainHandler.post { showWaitingRequestIfReady() }
                 }
 
@@ -120,7 +120,7 @@ class GoogleRewardedManager(context: Context) {
         earnedForActiveShow = false
         ad.fullScreenContentCallback = object : FullScreenContentCallback() {
             override fun onAdShowedFullScreenContent() {
-                AppLogger.i("Showing Google AdMob rewarded test ad")
+                AppLogger.i("Showing Google AdMob rewarded ad")
             }
 
             override fun onAdDismissedFullScreenContent() {

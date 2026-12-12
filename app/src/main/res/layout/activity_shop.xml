@@ -134,6 +134,18 @@
                 android:textSize="@dimen/text_caption"
                 android:textStyle="bold" />
 
+            <TextView
+                android:id="@+id/billingStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_xs"
+                android:layout_marginBottom="@dimen/spacing_s"
+                android:gravity="center"
+                android:text="@string/shop_billing_connecting"
+                android:textColor="@color/text_secondary"
+                android:textSize="@dimen/text_caption"
+                android:accessibilityLiveRegion="polite" />
+
             <LinearLayout
                 android:id="@+id/coinPackRow"
                 android:layout_width="match_parent"
@@ -432,6 +444,36 @@
                     android:textSize="@dimen/text_caption"
                     android:text="@string/shop_remove_ads_buy" />
 
+            </LinearLayout>
+
+            <!-- One-time premium level unlock purchase -->
+            <LinearLayout
+                android:id="@+id/premiumLevelsCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/bg_stat_row"
+                android:padding="@dimen/spacing_m"
+                android:layout_marginTop="@dimen/spacing_m">
+
+                <TextView
+                    android:id="@+id/premiumLevelsLabel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/shop_premium_levels_pitch"
+                    android:textColor="@color/text_primary"
+                    android:textStyle="bold"
+                    android:textSize="@dimen/text_body" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnPremiumLevels"
+                    style="@style/Widget.HeyNoob.Button.Secondary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_s"
+                    android:minWidth="0dp"
+                    android:textSize="@dimen/text_caption"
+                    android:text="@string/shop_premium_levels_buy" />
             </LinearLayout>
 
             <com.google.android.material.tabs.TabLayout

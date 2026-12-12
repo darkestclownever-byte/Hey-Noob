@@ -19,6 +19,8 @@ data class PlayerProgress(
     val equippedTrail: String = "none",
     val achievements: List<String> = emptyList(),
     val vip: Boolean = false,
+    /** Timestamp when Play Billing last confirmed the VIP entitlement state. */
+    val vipEntitlementUpdatedAtMs: Long = 0L,
     /** One-time entitlement from the heynoob.remove_ads purchase. Once true,
      *  no interstitial/banner ad should be shown anywhere in the app for
      *  this account -- checked at every ad-display call site, not just

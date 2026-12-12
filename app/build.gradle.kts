@@ -17,8 +17,8 @@ val releaseKeyAlias = providers.gradleProperty("RELEASE_KEY_ALIAS")
     .orElse(providers.environmentVariable("RELEASE_KEY_ALIAS")).orNull
 val releaseKeyPassword = providers.gradleProperty("RELEASE_KEY_PASSWORD")
     .orElse(providers.environmentVariable("RELEASE_KEY_PASSWORD")).orNull
-// Release variants keep the real AdMob App ID (override with -PADMOB_APP_ID
-// or ADMOB_APP_ID). Debug variants use Google's demo App ID for safe testing.
+// All variants use the real AdMob App ID to match the real ad units below.
+// Override with -PADMOB_APP_ID or ADMOB_APP_ID if the app is moved to another account.
 val testAdmobAppId = "ca-app-pub-3940256099942544~3347511713"
 val defaultAdmobAppId = "ca-app-pub-3901036071374593~9152353247"
 val configuredAdmobAppId = providers.gradleProperty("ADMOB_APP_ID")
@@ -35,7 +35,7 @@ if (releaseTaskRequested &&
         "Set your real AdMob App ID with -PADMOB_APP_ID=... before building a release."
     )
 }
-val admobAppId = configuredAdmobAppId ?: testAdmobAppId
+val admobAppId = configuredAdmobAppId ?: defaultAdmobAppId
 val releaseSigningConfigured = listOf(
     releaseStoreFile, releaseStorePassword, releaseKeyAlias, releaseKeyPassword
 ).all { !it.isNullOrBlank() }
@@ -101,7 +101,7 @@ android {
         debug {
             isMinifyEnabled = false
             isDebuggable = true
-            manifestPlaceholders["ADMOB_APP_ID"] = testAdmobAppId
+            manifestPlaceholders["ADMOB_APP_ID"] = admobAppId
             buildConfigField("boolean", "ENABLE_VERIFICATION_LOGS", "true")
         }
         release {

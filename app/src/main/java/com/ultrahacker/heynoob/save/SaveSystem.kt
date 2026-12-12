@@ -735,12 +735,13 @@ class SaveSystem(private val context: Context) {
         return true
     }
 
-    /** Grants (or, in principle, revokes -- though nothing currently calls
-     * this with false) VIP status from a Play Billing purchase. Also
-     * unlocks the "vip" achievement the first time it's granted, same as
-     * every other unlockAchievement call site. */
+    /** Applies the latest VIP entitlement result from Google Play Billing.
+     * VIP is a subscription, so false is meaningful when its active period
+     * ends. Also unlocks the VIP achievement when first granted. */
     fun setVip(vip: Boolean) {
-        _progress.update { it.copy(vip = vip) }
+        _progress.update {
+            it.copy(vip = vip, vipEntitlementUpdatedAtMs = System.currentTimeMillis())
+        }
         storeProgress()
         if (vip) unlockAchievement("vip")
     }
@@ -902,21 +903,21 @@ class SaveSystem(private val context: Context) {
     }
 
     /**
-     * Field-by-field "never regress" merge between the two saves of the
-     * SAME account (one from this device's local cache, one from
-     * Firestore) -- covers every field listed in the save-persistence
-     * requirements, not just furthestLevel/coins as before. Numeric
-     * "highest so far" fields take the max; lists the player unlocks over
-     * time (skins/themes/hats/trails/achievements) are unioned so an
-     * unlock recorded on either side is never lost; booleans that only
-     * ever turn on (vip) are OR'd; "current position" fields (equipped
-     * items, currentLevel) and cooldown timestamps prefer whichever side
-     * is more recently updated, using lastPlayedAtMs as the tie-breaker so
-     * a stale device doesn't clobber a newer session from another device.
+     * Field-by-field merge between the two saves of the SAME account.
+     * Numeric progress takes the max and permanent unlocks are unioned.
+     * The VIP subscription is different: use the latest timestamped Play
+     * entitlement check so an expired subscription can be revoked; legacy
+     * records without that timestamp retain the old never-regress behavior.
      */
     private fun mergeProgress(a: PlayerProgress, b: PlayerProgress): PlayerProgress {
         val newer = if (b.lastPlayedAtMs >= a.lastPlayedAtMs) b else a
         val older = if (newer === a) b else a
+        val vipState = when {
+            a.vipEntitlementUpdatedAtMs > b.vipEntitlementUpdatedAtMs -> a.vip
+            b.vipEntitlementUpdatedAtMs > a.vipEntitlementUpdatedAtMs -> b.vip
+            a.vipEntitlementUpdatedAtMs == 0L -> a.vip || b.vip
+            else -> newer.vip
+        }
         return newer.copy(
             coins = maxOf(a.coins, b.coins),
             furthestLevel = maxOf(a.furthestLevel, b.furthestLevel),
@@ -925,7 +926,8 @@ class SaveSystem(private val context: Context) {
             totalCompletions = maxOf(a.totalCompletions, b.totalCompletions),
             totalPlaytimeMs = maxOf(a.totalPlaytimeMs, b.totalPlaytimeMs),
             lastPlayedAtMs = maxOf(a.lastPlayedAtMs, b.lastPlayedAtMs),
-            vip = a.vip || b.vip,
+            vip = vipState,
+            vipEntitlementUpdatedAtMs = maxOf(a.vipEntitlementUpdatedAtMs, b.vipEntitlementUpdatedAtMs),
             // Paid one-time entitlements must never regress on sync -- a
             // player who bought Remove Ads/Premium on one device and then
             // opens the app on another (with an older local cache) can't
