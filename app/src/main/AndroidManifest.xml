@@ -54,13 +54,6 @@
             android:name="com.google.android.gms.ads.APPLICATION_ID"
             android:value="${ADMOB_APP_ID}" />
 
-        <!-- Prefer the Google Mobile Ads attribution config if it conflicts
-             with Firebase Analytics' declaration of this same property. -->
-        <property
-            android:name="android.adservices.AD_SERVICES_CONFIG"
-            android:resource="@xml/gma_ad_services_config"
-            tools:replace="android:resource" />
-
         <activity
             android:name=".MainActivity"
             android:exported="true"
