@@ -13,14 +13,15 @@ adapter's 4.3.51 release supports LevelPlay 8.6.0. These are intentionally on
 the 4.x adapter line; do not upgrade adapters to 5.x without also upgrading
 LevelPlay to 9.x and migrating the app's ad APIs.
 
-Debug builds use Google's demo AdMob App ID
-`ca-app-pub-3940256099942544~3347511713`. Release builds must provide the real
-App ID with `-PADMOB_APP_ID=ca-app-pub-...~...` or the `ADMOB_APP_ID`
-environment variable; the Gradle build rejects a release build if the demo ID
-is still in use. Ad unit IDs are configured in the LevelPlay dashboard, not in
-this Android code. Google's sample banner/interstitial/rewarded unit IDs are
-for standalone AdMob testing only; for LevelPlay mediation, configure your own
-AdMob units and register test devices in AdMob and LevelPlay.
+The AdMob App ID fallback is `ca-app-pub-3901036071374593~9152353247`,
+inferred from the AdMob app link shared for Hey! Noob; verify it against AdMob's
+App settings. Override it with `-PADMOB_APP_ID=...` or the `ADMOB_APP_ID`
+environment variable if the console shows a different value. The build rejects
+a release if Google's demo App ID is explicitly supplied. Ad unit IDs are
+configured in the LevelPlay dashboard, not in this Android code. Google's
+sample ad-unit IDs are for standalone AdMob testing only; for LevelPlay
+mediation, use your account units and register test devices in AdMob and
+LevelPlay.
 
 ## Dashboard setup required for real inventory
 
@@ -49,6 +50,18 @@ AdMob units and register test devices in AdMob and LevelPlay.
    SDK initialization-success callback. Watch Logcat for `LevelPlay SDK
    initialized`, `LevelPlay rewarded ad is ready`, or the no-fill/load
    failure messages to identify whether initialization or inventory is failing.
+
+### AdMob unit IDs supplied for LevelPlay setup
+
+| LevelPlay format | AdMob ad-unit ID |
+| --- | --- |
+| Interstitial | `ca-app-pub-3901036071374593/9960756624` |
+| Rewarded | `ca-app-pub-3901036071374593/5114879192` |
+
+Enter these in the AdMob network configuration in LevelPlay. The app's
+`Rewarded_Coins` and `Rewarded_Life` are LevelPlay placements using the rewarded
+format. AdMob banner demand is not configured yet; `Banner_Bottom` can continue
+to receive Unity Ads until an AdMob banner unit is created and added to LevelPlay.
 
 ## When ads are expected
 
