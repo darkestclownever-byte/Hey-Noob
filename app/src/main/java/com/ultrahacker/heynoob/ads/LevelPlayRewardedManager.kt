@@ -45,17 +45,17 @@ class LevelPlayRewardedManager(context: Context) {
     init {
         IronSource.setLevelPlayRewardedVideoListener(object : LevelPlayRewardedVideoListener {
             override fun onAdAvailable(adInfo: AdInfo?) {
-                AppLogger.i("Unity/LevelPlay rewarded ad is ready")
+                AppLogger.i("LevelPlay rewarded ad is ready")
                 mainHandler.post { showWaitingRequestIfPossible() }
             }
 
             override fun onAdUnavailable() {
-                AppLogger.w("Unity/LevelPlay rewarded ad unavailable (no fill or network not configured)")
+                AppLogger.w("LevelPlay rewarded ad unavailable (no fill or network not configured)")
                 mainHandler.post { failWaitingRequest() }
             }
 
             override fun onAdOpened(adInfo: AdInfo?) {
-                AppLogger.i("Unity/LevelPlay rewarded ad opened")
+                AppLogger.i("LevelPlay rewarded ad opened")
             }
 
             override fun onAdClosed(adInfo: AdInfo?) {

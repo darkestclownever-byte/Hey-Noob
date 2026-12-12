@@ -22,7 +22,7 @@ class LevelPlayInterstitialManager(private val context: Context) {
     init {
         IronSource.setLevelPlayInterstitialListener(object : LevelPlayInterstitialListener {
             override fun onAdReady(adInfo: AdInfo?) {
-                AppLogger.i("Unity/LevelPlay interstitial ad is ready")
+                AppLogger.i("LevelPlay interstitial ad is ready")
             }
 
             override fun onAdLoadFailed(error: IronSourceError?) {
