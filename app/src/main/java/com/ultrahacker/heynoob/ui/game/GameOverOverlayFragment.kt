@@ -42,15 +42,19 @@ class GameOverOverlayFragment : DialogFragment() {
                 activity = requireActivity(),
                 placementName = LevelPlayRewardedManager.PLACEMENT_REWARDED_LIFE,
                 onReward = {
-                    Toast.makeText(requireContext(), "+1 Extra Life Granted!", Toast.LENGTH_SHORT).show()
                     GameEngine.grantExtraLife()
-                    dismiss()
+                    context?.let {
+                        Toast.makeText(it, "+1 Extra Life Granted!", Toast.LENGTH_SHORT).show()
+                    }
+                    if (isAdded) dismissAllowingStateLoss()
                 },
                 onUnavailable = {
-                    binding.btnWatchAdLife.isEnabled = true
-                    Toast.makeText(requireContext(), R.string.watch_ad_not_ready, Toast.LENGTH_SHORT).show()
+                    _binding?.btnWatchAdLife?.isEnabled = true
+                    context?.let {
+                        Toast.makeText(it, R.string.watch_ad_not_ready, Toast.LENGTH_SHORT).show()
+                    }
                 },
-                onDismissed = { binding.btnWatchAdLife.isEnabled = true }
+                onDismissed = { _binding?.btnWatchAdLife?.isEnabled = true }
             )
         }
 
