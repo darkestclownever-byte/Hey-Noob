@@ -197,6 +197,9 @@ object GameEngine {
      * The native engine owns the authoritative death count and player state, so
      * it must consume the attempt and respawn before Kotlin resumes ticking.
      */
+    fun extraLivesRemaining(): Int =
+        runCatching { NativeBridge.nativeExtraLivesRemaining() }.getOrDefault(0)
+
     fun grantExtraLife() {
         runOnGl {
             if (!NativeBridge.nativeGrantExtraLife()) return@runOnGl

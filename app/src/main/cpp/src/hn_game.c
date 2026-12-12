@@ -105,6 +105,7 @@ static hn_result finalize_level(int32_t level_id) {
     g_game.trail_sample_counter = 0;
 
     g_game.current_level_id = level_id;
+    g_game.ad_extra_lives_granted = 0;
     g_game.state = HN_GS_PLAYING;
     hn_timer_reset(&g_game.timer);
     return HN_OK;
@@ -157,19 +158,26 @@ void hn_game_pause(void)   { g_game.state = HN_GS_PAUSED; hn_timer_pause(&g_game
 void hn_game_resume(void)  { g_game.state = HN_GS_PLAYING; hn_timer_pause(&g_game.timer, false); }
 bool hn_game_grant_extra_life(void) {
     if (!g_inited || !g_game.level || g_game.state != HN_GS_GAMEOVER ||
-        g_game.player.deaths <= 0) {
+        g_game.player.deaths <= 0 ||
+        g_game.ad_extra_lives_granted >= HN_MAX_AD_EXTRA_LIVES) {
         return false;
     }
 
     /* GAMEOVER is entered on the same frame as the final death, so the usual
      * death animation/respawn path is no longer stepped. Rewind the native
      * attempt count and explicitly restore the player at their checkpoint. */
+    g_game.ad_extra_lives_granted++;
     g_game.player.deaths--;
     hn_player_respawn(&g_game.player);
     g_game.state = HN_GS_PLAYING;
     hn_timer_pause(&g_game.timer, false);
     g_game.render_needed = true;
     return true;
+}
+
+uint32_t hn_game_extra_lives_remaining(const hn_game *g) {
+    if (!g || g->ad_extra_lives_granted >= HN_MAX_AD_EXTRA_LIVES) return 0;
+    return HN_MAX_AD_EXTRA_LIVES - g->ad_extra_lives_granted;
 }
 void hn_game_restart_level(void) {
     int32_t lid = g_game.current_level_id;

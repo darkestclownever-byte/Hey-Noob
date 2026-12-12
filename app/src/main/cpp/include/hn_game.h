@@ -61,6 +61,7 @@ typedef struct hn_game {
     uint64_t       frame;
     float          dt;             /* smoothed */
     int32_t        current_level_id;
+    uint32_t       ad_extra_lives_granted;
     bool           render_needed;
     /* Cosmetic only -- which shop skin's color palette draw_player() uses.
      * Set from Kotlin via hn_native_set_skin() whenever the equipped skin
@@ -98,8 +99,10 @@ enum {
     HN_SND_VICTORY    = 5,
 };
 
-/* Attempts (deaths) allowed per level before game over. */
+/* Attempts (deaths) allowed before game over, plus a strict cap on rewarded
+ * extra attempts for one fresh level run. */
 #define HN_MAX_ATTEMPTS 3
+#define HN_MAX_AD_EXTRA_LIVES 2
 
 void hn_game_emit_sound(uint32_t id);
 int32_t hn_game_pop_sound(void);
@@ -118,6 +121,7 @@ void hn_game_pause(void);
 void hn_game_resume(void);
 /* Consume one attempt and restore a live player from GAMEOVER. */
 bool hn_game_grant_extra_life(void);
+uint32_t hn_game_extra_lives_remaining(const hn_game *g);
 void hn_game_restart_level(void);
 
 void hn_game_set_input(const hn_input_state *in);
