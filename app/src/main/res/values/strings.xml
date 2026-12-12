@@ -33,7 +33,7 @@
     <string name="events_claimed">Claimed</string>
 
     <string name="watch_ad_double_fmt">Watch Ad for +🪙%1$d</string>
-    <string name="watch_ad_bonus_spin">Watch Ad for Bonus Coins</string>
+    <string name="watch_ad_bonus_spin">Watch Ad for Bonus Spin</string>
     <string name="watch_ad_free_coins">Watch Ad</string>
     <string name="watch_ad_coins_granted_fmt">+%1$d coins!</string>
     <string name="watch_ad_extra_life">Watch Ad (+1 Life)</string>
@@ -93,7 +93,13 @@
     <string name="lucky_spin_title">Lucky Spin</string>
     <string name="lucky_spin_button">SPIN</string>
     <string name="lucky_spin_subtitle_ready">One free spin a day</string>
-    <string name="lucky_spin_subtitle_used">Come back tomorrow for another spin</string>
+    <string name="lucky_spin_subtitle_used">Come back tomorrow for another free spin</string>
+    <string name="lucky_spin_bonus_pending">Bonus spin unlocked! Close and reopen this screen to spin.</string>
+    <string name="reward_claim_title">Reward unlocked</string>
+    <string name="reward_claim_button">Claim</string>
+    <string name="reward_claim_prompt_fmt">Claim your reward: %1$s?</string>
+    <string name="reward_claim_coins_fmt">%1$d coins</string>
+    <string name="reward_claim_extra_life">1 extra life</string>
     <string name="lucky_spin_result_coins_fmt">You won %1$d coins!</string>
     <string name="lucky_spin_result_cosmetic_fmt">You won a %1$s!</string>
     <string name="shop_equip">Equip</string>

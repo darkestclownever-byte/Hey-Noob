@@ -12,6 +12,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.ultrahacker.heynoob.HeyNoobApp
 import com.ultrahacker.heynoob.R
+import com.ultrahacker.heynoob.ads.RewardClaimDialog
 import com.ultrahacker.heynoob.databinding.FragmentDailyRewardBinding
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -107,9 +108,17 @@ class DailyRewardDialogFragment : DialogFragment() {
             app.rewardedAds.showAd(
                 activity = requireActivity(),
                 onReward = {
-                    app.saves.addCoins(bonusCoins)
-                    app.audio.playSfx("reward_win")
-                    if (isAdded) dismissAllowingStateLoss()
+                    if (isAdded) {
+                        val rewardLabel = getString(R.string.reward_claim_coins_fmt, bonusCoins)
+                        RewardClaimDialog.show(
+                            requireActivity(),
+                            getString(R.string.reward_claim_prompt_fmt, rewardLabel)
+                        ) {
+                            app.saves.addCoins(bonusCoins)
+                            app.audio.playSfx("reward_win")
+                            if (isAdded) dismissAllowingStateLoss()
+                        }
+                    }
                 },
                 onUnavailable = {
                     _binding?.btnWatchAdDouble?.isEnabled = true

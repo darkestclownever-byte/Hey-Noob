@@ -66,8 +66,8 @@ class SpinWheelView @JvmOverloads constructor(
 
     /** Spins several full rotations then eases to a stop with [targetIndex]'s
      * slice centered under the top pointer, calling [onComplete] once
-     * settled. Purely cosmetic -- the reward was already decided by
-     * SaveSystem.spin() before this animation starts. */
+     * settled. The result was already selected by SaveSystem before this
+     * animation starts; callers control when it is actually granted. */
     fun spinTo(targetIndex: Int, onComplete: () -> Unit) {
         val targetMid = targetIndex * sliceAngle + sliceAngle / 2f
         // Rotating the view by -targetMid brings that slice's middle to the
