@@ -2,6 +2,8 @@ package com.ultrahacker.heynoob.ads
 
 import android.app.Activity
 import android.content.Context
+import android.os.Handler
+import android.os.Looper
 import com.ironsource.mediationsdk.IronSource
 import com.ironsource.mediationsdk.adunit.adapter.utility.AdInfo
 import com.ironsource.mediationsdk.logger.IronSourceError
@@ -14,20 +16,27 @@ class LevelPlayInterstitialManager(private val context: Context) {
     companion object {
         const val SHOW_EVERY_N_COMPLETIONS = 3
         const val INTERSTITIAL_PLACEMENT_NAME = "Interstitial_Main"
+        private const val INITIAL_RETRY_DELAY_MS = 30_000L
+        private const val MAX_RETRY_DELAY_MS = 5 * 60_000L
     }
 
     private var completionsSinceLastShow = 0
     @Volatile private var sdkInitialized = false
+    private val mainHandler = Handler(Looper.getMainLooper())
+    private var retryDelayMs = INITIAL_RETRY_DELAY_MS
+    private var retryLoad: Runnable? = null
 
     init {
         IronSource.setLevelPlayInterstitialListener(object : LevelPlayInterstitialListener {
             override fun onAdReady(adInfo: AdInfo?) {
                 AppLogger.i("LevelPlay interstitial ad is ready")
+                retryDelayMs = INITIAL_RETRY_DELAY_MS
+                cancelScheduledRetry()
             }
 
             override fun onAdLoadFailed(error: IronSourceError?) {
                 AppLogger.w("LevelPlay Interstitial ad failed to load: ${error?.errorMessage}")
-                loadAd()
+                scheduleRetry()
             }
 
             override fun onAdOpened(adInfo: AdInfo?) {}
@@ -40,7 +49,7 @@ class LevelPlayInterstitialManager(private val context: Context) {
 
             override fun onAdShowFailed(error: IronSourceError?, adInfo: AdInfo?) {
                 AppLogger.w("LevelPlay Interstitial ad failed to show: ${error?.errorMessage}")
-                loadAd()
+                scheduleRetry()
             }
 
             override fun onAdClicked(adInfo: AdInfo?) {}
@@ -58,7 +67,26 @@ class LevelPlayInterstitialManager(private val context: Context) {
             AppLogger.i("Interstitial ad load deferred until LevelPlay initialization completes")
             return
         }
+        cancelScheduledRetry()
         IronSource.loadInterstitial()
+    }
+
+    private fun scheduleRetry() {
+        if (!sdkInitialized || retryLoad != null) return
+        val delayMs = retryDelayMs
+        retryDelayMs = (retryDelayMs * 2).coerceAtMost(MAX_RETRY_DELAY_MS)
+        val retry = Runnable {
+            retryLoad = null
+            loadAd()
+        }
+        retryLoad = retry
+        AppLogger.i("Retrying LevelPlay interstitial load in ${delayMs}ms")
+        mainHandler.postDelayed(retry, delayMs)
+    }
+
+    private fun cancelScheduledRetry() {
+        retryLoad?.let(mainHandler::removeCallbacks)
+        retryLoad = null
     }
 
     fun maybeShowAfterLevelComplete(activity: Activity, saves: SaveSystem) {
