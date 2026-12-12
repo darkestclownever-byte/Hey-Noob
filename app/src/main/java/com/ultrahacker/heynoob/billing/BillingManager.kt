@@ -18,8 +18,9 @@ import kotlinx.coroutines.flow.StateFlow
 /**
  * Google Play Billing façade.
  *
- * Wires up BillingClient but ships with empty product lists — you populate the
- * catalog server-side or via the Play Console, then call [loadCatalog].
+ * Queries the app's one-time products and subscriptions from Google Play when
+ * the billing service connects. Product IDs and active offers must exist in
+ * Play Console for them to be returned.
  *
  * Premium / coin / remove-ads / VIP products are all driven through here.
  * Real-money validation should happen on your backend before granting
@@ -32,11 +33,13 @@ class BillingManager(private val context: Context) : PurchasesUpdatedListener {
     private val _state = MutableStateFlow(BillingState())
     val state: StateFlow<BillingState> = _state
 
-    /** Fired once a purchase is acknowledged, with the productId that was
-     * bought. HeyNoobApp wires this to actually grant the reward (coins,
-     * etc.) -- BillingManager itself only handles the Play Billing side,
-     * it doesn't know about SaveSystem/coins. */
-    var onPurchaseCompleted: ((productId: String) -> Unit)? = null
+    /** Fired after a purchase is acknowledged/consumed, with its product ID
+     * and Play-reported quantity. HeyNoobApp applies the entitlement/reward. */
+    var onPurchaseCompleted: ((productId: String, quantity: Int) -> Unit)? = null
+    /** Re-applies durable non-consumable entitlements on restore. */
+    var onEntitlementRestored: ((productId: String) -> Unit)? = null
+    /** Authoritative current VIP state after a successful Play subscriptions query. */
+    var onVipStatusReconciled: ((active: Boolean) -> Unit)? = null
 
     // Kept as two lists rather than one flat list because Play Billing
     // requires querying subscriptions with ProductType.SUBS, not INAPP --
@@ -71,11 +74,11 @@ class BillingManager(private val context: Context) : PurchasesUpdatedListener {
         client?.startConnection(object : BillingClientStateListener {
             override fun onBillingSetupFinished(result: BillingResult) {
                 val connected = result.responseCode == BillingClient.BillingResponseCode.OK
-                _state.value = _state.value.copy(connected = connected)
+                _state.value = _state.value.copy(connected = connected, setupComplete = true)
                 AppLogger.i("Billing setup finished with code=${result.responseCode}; connected=$connected")
                 if (connected) {
                     loadCatalog()
-                    restorePendingPurchases()
+                    restorePurchases()
                 }
             }
             override fun onBillingServiceDisconnected() {
@@ -87,6 +90,7 @@ class BillingManager(private val context: Context) : PurchasesUpdatedListener {
 
     fun loadCatalog() {
         val c = client ?: return
+        _state.value = _state.value.copy(catalogLoaded = false, products = emptyList())
         AppLogger.i("Billing catalog query started")
         // BUGFIX (crash on every launch: "All products should be of the
         // same product type"): Play Billing Library 8.x enforces this at
@@ -129,8 +133,10 @@ class BillingManager(private val context: Context) : PurchasesUpdatedListener {
             val inApp = inAppResults ?: return
             val subs = subsResults ?: return
             val combined = inApp + subs
-            _state.value = _state.value.copy(products = combined)
-            AppLogger.i("Billing catalog query finished; products=${combined.size}")
+            _state.value = _state.value.copy(products = combined, catalogLoaded = true)
+            val returnedIds = combined.map { it.productId }.toSet()
+            val missingIds = (inAppProducts + subscriptionProducts).filterNot { it in returnedIds }
+            AppLogger.i("Billing catalog query finished; products=${combined.size}; missing=$missingIds")
         }
 
         // Play Billing Library 8 changed this callback's second parameter
@@ -154,12 +160,10 @@ class BillingManager(private val context: Context) : PurchasesUpdatedListener {
         }
     }
 
-    /** Re-checks any purchase the player already paid for but that never
-     * got fully processed (app killed between payment and consume/grant).
-     * Called on every successful connect -- cheap, and it's the difference
-     * between "player paid, got nothing" and "player paid, got it next
-     * launch." */
-    private fun restorePendingPurchases() {
+    /** Reconcile Play-owned purchases on every successful connection: finish
+     * interrupted processing and re-apply durable entitlements that are no
+     * longer present in local app data. */
+    private fun restorePurchases() {
         val c = client ?: return
         val inAppParams = QueryPurchasesParams.newBuilder()
             .setProductType(BillingClient.ProductType.INAPP)
@@ -169,7 +173,7 @@ class BillingManager(private val context: Context) : PurchasesUpdatedListener {
                 AppLogger.w("Billing restore query failed with code=${result.responseCode}")
                 return@queryPurchasesAsync
             }
-            purchases.forEach { handlePurchase(it) }
+            purchases.forEach { handlePurchase(it, isRestore = true) }
         }
         // Also check subscriptions (VIP monthly/yearly) -- queryPurchasesAsync
         // is scoped to one ProductType per call, so this needs its own
@@ -184,27 +188,54 @@ class BillingManager(private val context: Context) : PurchasesUpdatedListener {
                 AppLogger.w("Billing subscription restore query failed with code=${result.responseCode}")
                 return@queryPurchasesAsync
             }
-            purchases.forEach { handlePurchase(it) }
+            val vipActive = purchases.any { purchase ->
+                purchase.purchaseState == Purchase.PurchaseState.PURCHASED &&
+                    purchase.products.any { it in subscriptionProducts }
+            }
+            onVipStatusReconciled?.invoke(vipActive)
+            purchases.forEach { handlePurchase(it, isRestore = true) }
         }
     }
 
-    fun purchase(activity: android.app.Activity, productId: String) {
-        val c = client ?: return
-        val details = _state.value.products.firstOrNull { it.productId == productId } ?: run {
-            AppLogger.w("Billing purchase requested for unknown product: $productId")
-            return
+    /** Returns true only when Play accepted the request to open its purchase UI. */
+    fun purchase(activity: android.app.Activity, productId: String): Boolean {
+        val c = client
+        if (c == null || !_state.value.connected) {
+            AppLogger.w("Billing purchase requested while Play Billing is disconnected: $productId")
+            return false
         }
+        val details = _state.value.products.firstOrNull { it.productId == productId } ?: run {
+            AppLogger.w("Billing purchase requested for unavailable Play product: $productId")
+            return false
+        }
+        val detailsParams = com.android.billingclient.api.BillingFlowParams.ProductDetailsParams
+            .newBuilder()
+            .setProductDetails(details)
+
+        val offerToken = if (productId in subscriptionProducts) {
+            details.subscriptionOfferDetails?.firstOrNull()?.offerToken
+        } else {
+            // Play Console purchase options are selected by their offer token;
+            // the option ID itself is not sent to BillingFlowParams.
+            details.oneTimePurchaseOfferDetailsList?.firstOrNull()?.offerToken
+                ?: details.oneTimePurchaseOfferDetails?.offerToken
+        }
+        if (offerToken.isNullOrBlank()) {
+            AppLogger.w("No active Play purchase option/offer returned for $productId")
+            return false
+        }
+        detailsParams.setOfferToken(offerToken)
+
         AppLogger.i("Billing purchase flow started for $productId")
         val flowParams = com.android.billingclient.api.BillingFlowParams.newBuilder()
-            .setProductDetailsParamsList(
-                listOf(
-                    com.android.billingclient.api.BillingFlowParams.ProductDetailsParams.newBuilder()
-                        .setProductDetails(details)
-                        .build()
-                )
-            )
+            .setProductDetailsParamsList(listOf(detailsParams.build()))
             .build()
-        c.launchBillingFlow(activity, flowParams)
+        val result = c.launchBillingFlow(activity, flowParams)
+        if (result.responseCode != BillingClient.BillingResponseCode.OK) {
+            AppLogger.w("Billing UI failed to launch for $productId with code=${result.responseCode}")
+            return false
+        }
+        return true
     }
 
     override fun onPurchasesUpdated(result: BillingResult, purchases: MutableList<Purchase>?) {
@@ -226,7 +257,7 @@ class BillingManager(private val context: Context) : PurchasesUpdatedListener {
         "heynoob.coins.small", "heynoob.coins.medium", "heynoob.coins.large"
     )
 
-    private fun handlePurchase(p: Purchase) {
+    private fun handlePurchase(p: Purchase, isRestore: Boolean = false) {
         if (p.purchaseState != Purchase.PurchaseState.PURCHASED) return
         val isConsumable = p.products.any { it in consumableProducts }
         if (isConsumable) {
@@ -234,7 +265,9 @@ class BillingManager(private val context: Context) : PurchasesUpdatedListener {
             val params = ConsumeParams.newBuilder().setPurchaseToken(p.purchaseToken).build()
             client?.consumeAsync(params) { result, _ ->
                 if (result.responseCode == BillingClient.BillingResponseCode.OK) {
-                    p.products.forEach { productId -> onPurchaseCompleted?.invoke(productId) }
+                    p.products.forEach { productId ->
+                        onPurchaseCompleted?.invoke(productId, p.quantity.coerceAtLeast(1))
+                    }
                 } else {
                     AppLogger.w("Billing consume failed with code=${result.responseCode}, reward NOT granted for ${p.purchaseToken}")
                 }
@@ -244,14 +277,20 @@ class BillingManager(private val context: Context) : PurchasesUpdatedListener {
             val params = AcknowledgePurchaseParams.newBuilder().setPurchaseToken(p.purchaseToken).build()
             client?.acknowledgePurchase(params) { result ->
                 if (result.responseCode == BillingClient.BillingResponseCode.OK) {
-                    p.products.forEach { productId -> onPurchaseCompleted?.invoke(productId) }
+                    p.products.forEach { productId ->
+                        onPurchaseCompleted?.invoke(productId, p.quantity.coerceAtLeast(1))
+                    }
                 } else {
                     AppLogger.w("Billing acknowledge failed with code=${result.responseCode}, reward NOT granted for ${p.purchaseToken}")
                 }
             }
+        } else if (isRestore) {
+            // Rebuild durable entitlements after reinstall/account data loss.
+            // SaveSystem setters are idempotent; consumable coins never enter
+            // this branch because they are consumed above.
+            p.products.forEach { productId -> onEntitlementRestored?.invoke(productId) }
         }
-        // else: non-consumable already acknowledged in a prior session --
-        // nothing to do, it was already granted then.
+        // Otherwise this was already acknowledged by the current session.
     }
 
     fun shutdown() {
@@ -263,5 +302,7 @@ class BillingManager(private val context: Context) : PurchasesUpdatedListener {
 
 data class BillingState(
     val connected: Boolean = false,
+    val setupComplete: Boolean = false,
+    val catalogLoaded: Boolean = false,
     val products: List<com.android.billingclient.api.ProductDetails> = emptyList()
 )

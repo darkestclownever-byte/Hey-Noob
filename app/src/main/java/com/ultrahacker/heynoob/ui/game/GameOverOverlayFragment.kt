@@ -14,7 +14,7 @@ import com.ultrahacker.heynoob.databinding.FragmentGameOverBinding
 import com.ultrahacker.heynoob.engine.GameEngine
 
 /**
- * Game-over overlay with option to watch a Google test rewarded ad for +1 Extra Life.
+ * Game-over overlay with option to watch a Google rewarded ad for +1 Extra Life.
  */
 class GameOverOverlayFragment : DialogFragment() {
 

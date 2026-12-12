@@ -10,11 +10,11 @@ import com.google.android.gms.ads.AdView
 import com.google.android.gms.ads.LoadAdError
 import com.ultrahacker.heynoob.logging.AppLogger
 
-/** Direct Google Mobile Ads banner inventory. Uses Google's official test unit ID. */
+/** Direct Google Mobile Ads banner inventory. */
 class GoogleBannerManager {
 
     companion object {
-        private const val TEST_BANNER_AD_UNIT_ID = "ca-app-pub-3940256099942544/6300978111"
+        private const val BANNER_AD_UNIT_ID = "ca-app-pub-3901036071374593/2325741318"
     }
 
     private var bannerView: AdView? = null
@@ -26,7 +26,7 @@ class GoogleBannerManager {
         container.visibility = View.GONE
 
         val adView = AdView(activity)
-        adView.adUnitId = TEST_BANNER_AD_UNIT_ID
+        adView.adUnitId = BANNER_AD_UNIT_ID
         adView.setAdSize(AdSize.BANNER)
         adView.adListener = object : AdListener() {
             override fun onAdLoaded() {

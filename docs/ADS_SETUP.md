@@ -1,42 +1,45 @@
-# Temporary direct Google Mobile Ads test mode
+# Direct Google Mobile Ads configuration
 
-For the current troubleshooting build, the app does **not initialize or call
-Unity LevelPlay**. The app requests Google Mobile Ads directly and all three
-formats use Google's official Android test ad-unit IDs. These test ads do not
-represent live inventory or validate the LevelPlay mediation configuration.
+The app currently requests ads directly from Google Mobile Ads. Unity LevelPlay
+initialization and placements remain disabled. All build variants use the
+configured real AdMob App ID and the production ad-unit IDs below; use a
+separate test build/configuration before testing ad interactions to avoid
+accidental production impressions or invalid clicks.
 
-## Test IDs currently wired in the app
+## Configured AdMob IDs
 
-| Format | Google demo ad-unit ID |
+| Format | AdMob ID |
 | --- | --- |
-| Banner | `ca-app-pub-3940256099942544/6300978111` |
-| Interstitial | `ca-app-pub-3940256099942544/1033173712` |
-| Rewarded | `ca-app-pub-3940256099942544/5224354917` |
-| Debug App ID | `ca-app-pub-3940256099942544~3347511713` |
+| App ID | `ca-app-pub-3901036071374593~9152353247` |
+| Banner | `ca-app-pub-3901036071374593/2325741318` |
+| Interstitial | `ca-app-pub-3901036071374593/9960756624` |
+| Rewarded | `ca-app-pub-3901036071374593/5114879192` |
 
-Debug builds use Google's demo App ID. Release variants retain the configured
-real AdMob App ID (`ADMOB_APP_ID` / `-PADMOB_APP_ID`), while the ad managers
-still use the Google demo ad-unit IDs. **Do not publish this temporary build**:
-replace the demo ad-unit IDs with your own approved AdMob units before release.
+The supplied AdMob dashboard status for these three units was `0 active` / `0
+enabled`. The IDs are configured in code, but that status means delivery is not
+confirmed; enable/activate the units and verify the AdMob account before
+expecting live ads. The reported `app-ads.txt` seller-details mismatch also
+remains unresolved and should be checked separately.
 
 ## Current app behavior
 
 - Google Mobile Ads is initialized from `HeyNoobApp`; rewarded and interstitial
-  test ads preload after initialization.
-- Rewarded ads are requested only from the existing Watch Ad buttons. Existing
-  coin/life reward handling and unavailable/dismiss callbacks are retained.
-- Interstitial test ads are shown after every third completed level unless
-  Remove Ads is enabled.
-- A Google test banner is requested on the Main Menu.
+  ads preload after initialization.
+- Rewarded ads are requested only from the existing Watch Ad buttons. Reward
+  claim flows remain user-confirmed.
+- Interstitial ads are attempted after every third completed level unless
+  Remove Ads is enabled. If inventory is not ready, the manager retries at a
+  later level-completion threshold.
+- A banner is requested on the Main Menu unless Remove Ads is enabled.
+- The Game Over reward allows at most two claimed extra lives per fresh run.
 - Existing LevelPlay manager source files/dependencies are retained for later
   re-enabling, but no active app startup, activity lifecycle, or ad placement
-  invokes LevelPlay in this test mode.
+  invokes LevelPlay.
 
 ## Returning to LevelPlay mediation
 
 Restore the LevelPlay managers and SDK initialization in `HeyNoobApp`, restore
-LevelPlay lifecycle calls where required, and then restore your matching
-LevelPlay placements/network setup. Remove Google demo ad-unit IDs and verify
-the real AdMob App ID and your AdMob units in the LevelPlay dashboard. The
-previously supplied AdMob units were reported as `0 active` / `0 enabled`, so
-confirm they are enabled before relying on them for real mediated inventory.
+LevelPlay lifecycle calls where required, and configure the matching placements
+and networks in the LevelPlay dashboard. Verify app-ads.txt and test the
+production units through Google's supported test-device procedures before
+relying on live delivery.

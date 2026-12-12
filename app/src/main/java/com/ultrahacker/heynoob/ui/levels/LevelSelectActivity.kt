@@ -48,6 +48,7 @@ class LevelSelectActivity : AppCompatActivity() {
 
             adapter = LevelGridAdapter(
                 furthestUnlocked = progress.furthestLevel,
+                premiumUnlocked = progress.premiumUnlocked,
                 onClick = { levelId ->
                     startActivity(Intent(this@LevelSelectActivity, GameActivity::class.java).apply {
                         putExtra(GameActivity.EXTRA_LEVEL_ID, levelId)
@@ -73,6 +74,12 @@ class LevelSelectActivity : AppCompatActivity() {
                 override fun onTabReselected(tab: TabLayout.Tab) {}
             })
             showWorld(0)
+
+            lifecycleScope.launch {
+                app.saves.progress.collect { updated ->
+                    adapter.updateProgress(updated.furthestLevel, updated.premiumUnlocked)
+                }
+            }
         }
     }
 

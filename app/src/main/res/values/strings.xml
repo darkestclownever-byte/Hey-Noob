@@ -84,6 +84,9 @@
     <string name="shop_remove_ads_pitch">Remove Ads — no more interstitials</string>
     <string name="shop_remove_ads_buy">Buy</string>
     <string name="shop_remove_ads_active">✅ Ads Removed</string>
+    <string name="shop_premium_levels_pitch">Unlock every available level and replay any level</string>
+    <string name="shop_premium_levels_buy">Unlock All Levels</string>
+    <string name="shop_premium_levels_active">✅ All Levels Unlocked</string>
     <string name="daily_reward_title">Daily Reward</string>
     <string name="daily_reward_later">Later</string>
     <string name="daily_reward_subtitle_fmt">Day %1$d of your streak</string>
@@ -113,6 +116,10 @@
     <string name="shop_best_value">Best Value</string>
     <string name="shop_cosmetic_note">Cosmetic items don\'t affect gameplay.</string>
     <string name="shop_purchase_failed">Purchase unavailable right now.</string>
+    <string name="shop_billing_connecting">Connecting to Google Play Billing…</string>
+    <string name="shop_billing_loading">Loading available products…</string>
+    <string name="shop_billing_unavailable">Google Play purchases are unavailable right now.</string>
+    <string name="shop_billing_some_missing">Some shop products are unavailable. Check their Play Console setup.</string>
     <string name="shop_not_enough_coins">Not enough coins.</string>
     <string name="menu_quit">Quit</string>
     <string name="menu_profile">Profile</string>

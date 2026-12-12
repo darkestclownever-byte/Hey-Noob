@@ -18,7 +18,8 @@ import com.ultrahacker.heynoob.ui.common.playEntrance
  * flicker-free world switching.
  */
 class LevelGridAdapter(
-    private val furthestUnlocked: Int,
+    private var furthestUnlocked: Int,
+    private var premiumUnlocked: Boolean = false,
     private val onClick: (Int) -> Unit
 ) : ListAdapter<Int, LevelGridAdapter.VH>(DIFF) {
 
@@ -31,6 +32,13 @@ class LevelGridAdapter(
     fun submit(levels: List<Int>) {
         animatedPositions.clear()
         submitList(levels)
+    }
+
+    fun updateProgress(furthestUnlocked: Int, premiumUnlocked: Boolean) {
+        if (this.furthestUnlocked == furthestUnlocked && this.premiumUnlocked == premiumUnlocked) return
+        this.furthestUnlocked = furthestUnlocked
+        this.premiumUnlocked = premiumUnlocked
+        notifyDataSetChanged()
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): VH {
@@ -52,7 +60,7 @@ class LevelGridAdapter(
 
     inner class VH(private val b: ItemLevelCellBinding) : RecyclerView.ViewHolder(b.root) {
         fun bind(levelId: Int) {
-            val locked = levelId > furthestUnlocked
+            val locked = levelId > furthestUnlocked && !premiumUnlocked
             val completed = levelId < furthestUnlocked
             val isBoss = LevelCatalog.isBoss(levelId)
             b.levelNumber.text = (levelId + 1).toString()

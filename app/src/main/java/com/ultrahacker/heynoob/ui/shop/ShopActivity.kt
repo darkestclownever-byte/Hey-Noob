@@ -11,6 +11,7 @@ import androidx.core.view.isVisible
 import com.google.android.material.tabs.TabLayout
 import com.ultrahacker.heynoob.HeyNoobApp
 import com.ultrahacker.heynoob.R
+import com.ultrahacker.heynoob.billing.BillingState
 import com.ultrahacker.heynoob.ads.RewardClaimDialog
 import com.ultrahacker.heynoob.databinding.ActivityShopBinding
 import com.ultrahacker.heynoob.shop.HatCatalog
@@ -92,13 +93,24 @@ class ShopActivity : AppCompatActivity() {
             override fun onTabReselected(tab: TabLayout.Tab) {}
         })
 
-        binding.btnCoinsSmall.setOnClickListener { app.billing.purchase(this, "heynoob.coins.small") }
+        binding.btnCoinsSmall.setOnClickListener { launchPurchase(app, "heynoob.coins.small") }
         binding.btnWatchAdCoins.setOnClickListener { watchAdForFreeCoins(app) }
-        binding.btnCoinsMedium.setOnClickListener { app.billing.purchase(this, "heynoob.coins.medium") }
-        binding.btnCoinsLarge.setOnClickListener { app.billing.purchase(this, "heynoob.coins.large") }
-        binding.btnVipMonthly.setOnClickListener { app.billing.purchase(this, "heynoob.vip.monthly") }
-        binding.btnVipYearly.setOnClickListener { app.billing.purchase(this, "heynoob.vip.yearly") }
-        binding.btnRemoveAds.setOnClickListener { app.billing.purchase(this, "heynoob.remove_ads") }
+        binding.btnCoinsMedium.setOnClickListener { launchPurchase(app, "heynoob.coins.medium") }
+        binding.btnCoinsLarge.setOnClickListener { launchPurchase(app, "heynoob.coins.large") }
+        binding.btnVipMonthly.setOnClickListener { launchPurchase(app, "heynoob.vip.monthly") }
+        binding.btnVipYearly.setOnClickListener { launchPurchase(app, "heynoob.vip.yearly") }
+        binding.btnRemoveAds.setOnClickListener { launchPurchase(app, "heynoob.remove_ads") }
+        binding.btnPremiumLevels.setOnClickListener { launchPurchase(app, "heynoob.premium_levels") }
+
+        if (app.billing.state.value.connected && app.billing.state.value.catalogLoaded) {
+            app.billing.loadCatalog()
+        }
+
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                app.billing.state.collect { billingState -> updateBillingUi(billingState) }
+            }
+        }
 
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -120,6 +132,13 @@ class ShopActivity : AppCompatActivity() {
                         binding.removeAdsLabel.text = getString(R.string.shop_remove_ads_pitch)
                         binding.btnRemoveAds.isVisible = true
                     }
+                    if (progress.premiumUnlocked) {
+                        binding.premiumLevelsLabel.text = getString(R.string.shop_premium_levels_active)
+                        binding.btnPremiumLevels.isVisible = false
+                    } else {
+                        binding.premiumLevelsLabel.text = getString(R.string.shop_premium_levels_pitch)
+                        binding.btnPremiumLevels.isVisible = true
+                    }
                     skinAdapter.submitList(
                         SkinCatalog.withState(progress.unlockedSkins.toSet(), progress.equippedSkin)
                     )
@@ -134,6 +153,64 @@ class ShopActivity : AppCompatActivity() {
                     )
                 }
             }
+        }
+    }
+
+    private fun updateBillingUi(state: BillingState) {
+        val products = state.products.associateBy { it.productId }
+        val visibleProductIds = listOf(
+            "heynoob.coins.small", "heynoob.coins.medium", "heynoob.coins.large",
+            "heynoob.vip.monthly", "heynoob.vip.yearly", "heynoob.remove_ads",
+            "heynoob.premium_levels"
+        )
+
+        fun priceFor(productId: String): String? {
+            val details = products[productId] ?: return null
+            return if (productId.startsWith("heynoob.vip.")) {
+                details.subscriptionOfferDetails
+                    ?.firstOrNull()
+                    ?.pricingPhases
+                    ?.pricingPhaseList
+                    ?.lastOrNull()
+                    ?.formattedPrice
+            } else {
+                details.oneTimePurchaseOfferDetailsList
+                    ?.firstOrNull()
+                    ?.formattedPrice
+                    ?: details.oneTimePurchaseOfferDetails?.formattedPrice
+            }
+        }
+
+        fun updateButton(button: android.widget.Button, productId: String, baseLabel: String) {
+            val price = priceFor(productId)
+            button.text = if (price != null) "$baseLabel · $price" else baseLabel
+            button.isEnabled = state.connected && price != null
+        }
+
+        updateButton(binding.btnCoinsSmall, "heynoob.coins.small", getString(R.string.shop_buy))
+        updateButton(binding.btnCoinsMedium, "heynoob.coins.medium", getString(R.string.shop_buy))
+        updateButton(binding.btnCoinsLarge, "heynoob.coins.large", getString(R.string.shop_buy))
+        updateButton(binding.btnVipMonthly, "heynoob.vip.monthly", getString(R.string.shop_vip_monthly))
+        updateButton(binding.btnVipYearly, "heynoob.vip.yearly", getString(R.string.shop_vip_yearly))
+        updateButton(binding.btnRemoveAds, "heynoob.remove_ads", getString(R.string.shop_remove_ads_buy))
+        updateButton(binding.btnPremiumLevels, "heynoob.premium_levels", getString(R.string.shop_premium_levels_buy))
+
+        val availableCount = visibleProductIds.count { priceFor(it) != null }
+        val statusRes = when {
+            !state.setupComplete -> R.string.shop_billing_connecting
+            !state.connected -> R.string.shop_billing_unavailable
+            !state.catalogLoaded -> R.string.shop_billing_loading
+            availableCount == 0 -> R.string.shop_billing_unavailable
+            availableCount < visibleProductIds.size -> R.string.shop_billing_some_missing
+            else -> null
+        }
+        binding.billingStatus.isVisible = statusRes != null
+        if (statusRes != null) binding.billingStatus.setText(statusRes)
+    }
+
+    private fun launchPurchase(app: HeyNoobApp, productId: String) {
+        if (!app.billing.purchase(this, productId)) {
+            Toast.makeText(this, R.string.shop_purchase_failed, Toast.LENGTH_SHORT).show()
         }
     }
 
