@@ -100,6 +100,9 @@ class HeyNoobApp : Application() {
         // after its initialization callback. Loading immediately after init is
         // a race: the SDK can still be fetching its app/network configuration,
         // leaving every placement unavailable for the whole session.
+        // The rewarded manager uses explicit loadRewardedVideo() calls;
+        // manual-load mode must be enabled before initializing the SDK.
+        IronSource.setManualLoadRewardedVideo(true)
         rewardedAds = LevelPlayRewardedManager(this)
         interstitialAds = LevelPlayInterstitialManager(this)
         bannerAds = com.ultrahacker.heynoob.ads.LevelPlayBannerManager()

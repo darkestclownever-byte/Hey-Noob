@@ -46,8 +46,9 @@ LevelPlay.
    - `Interstitial_Main`
    - `Banner_Bottom`
 6. Use LevelPlay's test tools/test device before production and confirm both
-   network adapters are reported as verified. Ads are preloaded only after the
-   SDK initialization-success callback. Watch Logcat for `LevelPlay SDK
+   network adapters are reported as verified. Rewarded manual-load mode is
+   enabled before SDK init, and ads are preloaded only after the SDK
+   initialization-success callback. Watch Logcat for `LevelPlay SDK
    initialized`, `LevelPlay rewarded ad is ready`, or the no-fill/load
    failure messages to identify whether initialization or inventory is failing.
 

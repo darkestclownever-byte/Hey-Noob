@@ -109,15 +109,17 @@ class DailyRewardDialogFragment : DialogFragment() {
                 onReward = {
                     app.saves.addCoins(bonusCoins)
                     app.audio.playSfx("reward_win")
-                    dismiss()
+                    if (isAdded) dismissAllowingStateLoss()
                 },
                 onUnavailable = {
-                    binding.btnWatchAdDouble.isEnabled = true
-                    android.widget.Toast.makeText(
-                        requireContext(), R.string.watch_ad_not_ready, android.widget.Toast.LENGTH_SHORT
-                    ).show()
+                    _binding?.btnWatchAdDouble?.isEnabled = true
+                    context?.let { context ->
+                        android.widget.Toast.makeText(
+                            context, R.string.watch_ad_not_ready, android.widget.Toast.LENGTH_SHORT
+                        ).show()
+                    }
                 },
-                onDismissed = { binding.btnWatchAdDouble.isEnabled = true }
+                onDismissed = { _binding?.btnWatchAdDouble?.isEnabled = true }
             )
         }
     }

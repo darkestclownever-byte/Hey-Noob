@@ -100,18 +100,23 @@ class LuckySpinDialogFragment : DialogFragment() {
             activity = requireActivity(),
             onReward = {
                 saves.addCoins(bonusCoins)
-                binding.btnWatchAdSpin.isEnabled = true
                 app.audio.playSfx("reward_win")
-                binding.spinResult.visibility = View.VISIBLE
-                binding.spinResult.text = getString(R.string.lucky_spin_result_coins_fmt, bonusCoins)
+                _binding?.let { currentBinding ->
+                    currentBinding.btnWatchAdSpin.isEnabled = true
+                    currentBinding.spinResult.visibility = View.VISIBLE
+                    currentBinding.spinResult.text =
+                        getString(R.string.lucky_spin_result_coins_fmt, bonusCoins)
+                }
             },
             onUnavailable = {
-                binding.btnWatchAdSpin.isEnabled = true
-                android.widget.Toast.makeText(
-                    requireContext(), R.string.watch_ad_not_ready, android.widget.Toast.LENGTH_SHORT
-                ).show()
+                _binding?.btnWatchAdSpin?.isEnabled = true
+                context?.let { context ->
+                    android.widget.Toast.makeText(
+                        context, R.string.watch_ad_not_ready, android.widget.Toast.LENGTH_SHORT
+                    ).show()
+                }
             },
-            onDismissed = { binding.btnWatchAdSpin.isEnabled = true }
+            onDismissed = { _binding?.btnWatchAdSpin?.isEnabled = true }
         )
     }
 

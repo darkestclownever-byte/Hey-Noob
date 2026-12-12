@@ -146,16 +146,22 @@ class ShopActivity : AppCompatActivity() {
             activity = this,
             onReward = {
                 app.saves.addCoins(reward)
-                binding.btnWatchAdCoins.isEnabled = true
-                Toast.makeText(
-                    this, getString(R.string.watch_ad_coins_granted_fmt, reward), Toast.LENGTH_SHORT
-                ).show()
+                if (!isFinishing && !isDestroyed) {
+                    binding.btnWatchAdCoins.isEnabled = true
+                    Toast.makeText(
+                        this, getString(R.string.watch_ad_coins_granted_fmt, reward), Toast.LENGTH_SHORT
+                    ).show()
+                }
             },
             onUnavailable = {
-                binding.btnWatchAdCoins.isEnabled = true
-                Toast.makeText(this, R.string.watch_ad_not_ready, Toast.LENGTH_SHORT).show()
+                if (!isFinishing && !isDestroyed) {
+                    binding.btnWatchAdCoins.isEnabled = true
+                    Toast.makeText(this, R.string.watch_ad_not_ready, Toast.LENGTH_SHORT).show()
+                }
             },
-            onDismissed = { binding.btnWatchAdCoins.isEnabled = true }
+            onDismissed = {
+                if (!isFinishing && !isDestroyed) binding.btnWatchAdCoins.isEnabled = true
+            }
         )
     }
 
