@@ -102,6 +102,12 @@ Java_com_ultrahacker_heynoob_engine_NativeBridge_nativeGrantExtraLife(JNIEnv *en
     return hn_native_grant_extra_life() ? JNI_TRUE : JNI_FALSE;
 }
 
+JNI_EXPORT jint JNICALL
+Java_com_ultrahacker_heynoob_engine_NativeBridge_nativeExtraLivesRemaining(JNIEnv *env, jclass clz) {
+    (void)env; (void)clz;
+    return (jint)hn_native_extra_lives_remaining();
+}
+
 JNI_EXPORT void JNICALL
 Java_com_ultrahacker_heynoob_engine_NativeBridge_nativeRestart(JNIEnv *env, jclass clz) {
     (void)env; (void)clz;
@@ -366,6 +372,9 @@ HN_API void hn_native_unload_level(void) { hn_game_unload_level(); }
 HN_API void hn_native_pause(void) { hn_game_pause(); }
 HN_API void hn_native_resume(void) { hn_game_resume(); }
 HN_API bool hn_native_grant_extra_life(void) { return hn_game_grant_extra_life(); }
+HN_API int32_t hn_native_extra_lives_remaining(void) {
+    return (int32_t)hn_game_extra_lives_remaining(hn_game_instance());
+}
 HN_API void hn_native_restart(void) { hn_game_restart_level(); }
 
 HN_API void hn_native_set_input(const int8_t *blob, int32_t len) {

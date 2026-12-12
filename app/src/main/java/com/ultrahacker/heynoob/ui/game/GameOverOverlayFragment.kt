@@ -36,6 +36,10 @@ class GameOverOverlayFragment : DialogFragment() {
         val app = requireActivity().application as HeyNoobApp
 
         binding.deathCount.text = "Out of attempts! (${GameEngine.totalDeaths}/3 deaths)"
+        // A fresh run has three built-in attempts and may claim at most two
+        // ad-funded extra lives. The native engine also enforces this cap.
+        binding.btnWatchAdLife.visibility =
+            if (GameEngine.extraLivesRemaining() > 0) View.VISIBLE else View.GONE
 
         binding.btnWatchAdLife.setOnClickListener {
             binding.btnWatchAdLife.isEnabled = false
