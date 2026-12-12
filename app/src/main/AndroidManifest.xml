@@ -47,9 +47,8 @@
             android:name="com.ultrahacker.heynoob.SIG_MARKER"
             android:value="v1" />
 
-        <!-- LevelPlay's AdMob adapter requires the Google Mobile Ads App ID.
-             The project default is derived from the supplied AdMob app link;
-             override it with -PADMOB_APP_ID if App settings shows another ID. -->
+        <!-- Google Mobile Ads App ID: debug builds use Google's demo ID;
+             release builds use the configured production App ID. -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
             android:value="${ADMOB_APP_ID}" />

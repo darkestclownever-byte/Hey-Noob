@@ -7,7 +7,6 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import com.ironsource.mediationsdk.IronSource
 import com.ultrahacker.heynoob.GameActivity
 import com.ultrahacker.heynoob.HeyNoobApp
 import com.ultrahacker.heynoob.databinding.ActivityMainMenuBinding
@@ -202,16 +201,6 @@ class MainMenuActivity : AppCompatActivity() {
                 app.bannerAds.loadBanner(this@MainMenuActivity, binding.bannerContainer)
             }
         }
-    }
-
-    override fun onResume() {
-        super.onResume()
-        IronSource.onResume(this)
-    }
-
-    override fun onPause() {
-        super.onPause()
-        IronSource.onPause(this)
     }
 
     override fun onStop() {

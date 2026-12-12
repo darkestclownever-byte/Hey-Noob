@@ -3,16 +3,14 @@ package com.ultrahacker.heynoob.ads
 import android.app.Activity
 import com.ultrahacker.heynoob.save.SaveSystem
 
-/**
- * LevelPlay Interstitial Ad Manager compatibility wrapper
- */
-class InterstitialAdManager(private val levelPlayManager: LevelPlayInterstitialManager) {
+/** Compatibility wrapper around the direct Google Mobile Ads interstitial manager. */
+class InterstitialAdManager(private val googleManager: GoogleInterstitialManager) {
 
     fun loadAd() {
-        levelPlayManager.loadAd()
+        googleManager.loadAd()
     }
 
     fun maybeShowAfterLevelComplete(activity: Activity, saves: SaveSystem) {
-        levelPlayManager.maybeShowAfterLevelComplete(activity, saves)
+        googleManager.maybeShowAfterLevelComplete(activity, saves)
     }
 }

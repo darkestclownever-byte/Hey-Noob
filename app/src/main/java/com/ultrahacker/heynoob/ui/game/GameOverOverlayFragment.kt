@@ -8,12 +8,12 @@ import android.widget.Toast
 import androidx.fragment.app.DialogFragment
 import com.ultrahacker.heynoob.HeyNoobApp
 import com.ultrahacker.heynoob.R
-import com.ultrahacker.heynoob.ads.LevelPlayRewardedManager
+import com.ultrahacker.heynoob.ads.GoogleRewardedManager
 import com.ultrahacker.heynoob.databinding.FragmentGameOverBinding
 import com.ultrahacker.heynoob.engine.GameEngine
 
 /**
- * Game-over overlay with option to watch a LevelPlay Rewarded Ad for +1 Extra Life.
+ * Game-over overlay with option to watch a Google test rewarded ad for +1 Extra Life.
  */
 class GameOverOverlayFragment : DialogFragment() {
 
@@ -40,7 +40,7 @@ class GameOverOverlayFragment : DialogFragment() {
             binding.btnWatchAdLife.isEnabled = false
             app.rewardedAds.showAd(
                 activity = requireActivity(),
-                placementName = LevelPlayRewardedManager.PLACEMENT_REWARDED_LIFE,
+                placementName = GoogleRewardedManager.PLACEMENT_REWARDED_LIFE,
                 onReward = {
                     GameEngine.grantExtraLife()
                     context?.let {
