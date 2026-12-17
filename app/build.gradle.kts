@@ -20,7 +20,7 @@ val releaseKeyPassword = providers.gradleProperty("RELEASE_KEY_PASSWORD")
 // All variants use the real AdMob App ID to match the real ad units below.
 // Override with -PADMOB_APP_ID or ADMOB_APP_ID if the app is moved to another account.
 val testAdmobAppId = "ca-app-pub-3940256099942544~3347511713"
-val defaultAdmobAppId = "ca-app-pub-3901036071374593~9152353247"
+val defaultAdmobAppId = "ca-app-pub-4941779597688921~2827645057"
 val configuredAdmobAppId = providers.gradleProperty("ADMOB_APP_ID")
     .orElse(providers.environmentVariable("ADMOB_APP_ID"))
     .orElse(defaultAdmobAppId)

@@ -16,7 +16,7 @@ class GoogleInterstitialManager(context: Context) {
 
     companion object {
         const val SHOW_EVERY_N_COMPLETIONS = 3
-        private const val INTERSTITIAL_AD_UNIT_ID = "ca-app-pub-3901036071374593/9960756624"
+        private const val INTERSTITIAL_AD_UNIT_ID = "ca-app-pub-4941779597688921/7660896262"
     }
 
     private val appContext = context.applicationContext
@@ -41,7 +41,7 @@ class GoogleInterstitialManager(context: Context) {
                 override fun onAdFailedToLoad(error: LoadAdError) {
                     isLoading = false
                     interstitialAd = null
-                    AppLogger.w("Google AdMob interstitial test ad failed to load: ${error.message} (code=${error.code})")
+                    AppLogger.w("Google AdMob interstitial ad failed to load: ${error.message} (code=${error.code})")
                 }
             }
         )
@@ -70,7 +70,7 @@ class GoogleInterstitialManager(context: Context) {
             }
 
             override fun onAdFailedToShowFullScreenContent(error: AdError) {
-                AppLogger.w("Google AdMob interstitial test ad failed to show: ${error.message}")
+                AppLogger.w("Google AdMob interstitial ad failed to show: ${error.message}")
                 loadAd()
             }
         }
