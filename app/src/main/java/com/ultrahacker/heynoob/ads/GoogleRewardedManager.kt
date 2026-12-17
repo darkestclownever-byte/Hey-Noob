@@ -22,7 +22,7 @@ class GoogleRewardedManager(context: Context) {
         const val AD_REWARD_COINS = 25
         const val PLACEMENT_REWARDED_COINS = "Rewarded_Coins"
         const val PLACEMENT_REWARDED_LIFE = "Rewarded_Life"
-        private const val REWARDED_AD_UNIT_ID = "ca-app-pub-3901036071374593/5114879192"
+        private const val REWARDED_AD_UNIT_ID = "ca-app-pub-4941779597688921/8674915833"
         private const val AD_READY_TIMEOUT_MS = 20_000L
     }
 
@@ -60,7 +60,7 @@ class GoogleRewardedManager(context: Context) {
                 override fun onAdFailedToLoad(error: LoadAdError) {
                     isLoading = false
                     rewardedAd = null
-                    AppLogger.w("Google AdMob rewarded test ad failed to load: ${error.message} (code=${error.code})")
+                    AppLogger.w("Google AdMob rewarded ad failed to load: ${error.message} (code=${error.code})")
                     mainHandler.post { failWaitingRequest() }
                 }
             }
@@ -77,7 +77,7 @@ class GoogleRewardedManager(context: Context) {
         onDismissed: () -> Unit = {}
     ) {
         // Keep the existing call signature so the app's reward entry points
-        // remain unchanged. Google test ads do not have LevelPlay placements.
+        // remain unchanged. Direct Google Mobile Ads inventory does not use LevelPlay placements.
         @Suppress("UNUSED_VARIABLE")
         val ignoredPlacementName = placementName
         mainHandler.post {
@@ -129,7 +129,7 @@ class GoogleRewardedManager(context: Context) {
             }
 
             override fun onAdFailedToShowFullScreenContent(error: AdError) {
-                AppLogger.w("Google AdMob rewarded test ad failed to show: ${error.message}")
+                AppLogger.w("Google AdMob rewarded ad failed to show: ${error.message}")
                 val failed = activeRequest
                 clearActiveShow()
                 failed?.onUnavailable?.invoke()

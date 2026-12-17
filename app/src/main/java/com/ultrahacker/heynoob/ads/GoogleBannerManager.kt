@@ -14,7 +14,7 @@ import com.ultrahacker.heynoob.logging.AppLogger
 class GoogleBannerManager {
 
     companion object {
-        private const val BANNER_AD_UNIT_ID = "ca-app-pub-3901036071374593/2325741318"
+        private const val BANNER_AD_UNIT_ID = "ca-app-pub-4941779597688921/4620120750"
     }
 
     private var bannerView: AdView? = null
@@ -31,14 +31,14 @@ class GoogleBannerManager {
         adView.adListener = object : AdListener() {
             override fun onAdLoaded() {
                 if (bannerView !== adView || activeContainer !== container || activity.isFinishing || activity.isDestroyed) return
-                AppLogger.i("Google AdMob banner test ad loaded")
+                AppLogger.i("Google AdMob banner ad loaded")
                 container.removeAllViews()
                 container.addView(adView)
                 container.visibility = View.VISIBLE
             }
 
             override fun onAdFailedToLoad(error: LoadAdError) {
-                AppLogger.w("Google AdMob banner test ad failed to load: ${error.message} (code=${error.code})")
+                AppLogger.w("Google AdMob banner ad failed to load: ${error.message} (code=${error.code})")
             }
         }
         bannerView = adView

@@ -10,16 +10,16 @@ accidental production impressions or invalid clicks.
 
 | Format | AdMob ID |
 | --- | --- |
-| App ID | `ca-app-pub-3901036071374593~9152353247` |
-| Banner | `ca-app-pub-3901036071374593/2325741318` |
-| Interstitial | `ca-app-pub-3901036071374593/9960756624` |
-| Rewarded | `ca-app-pub-3901036071374593/5114879192` |
+| App ID | `ca-app-pub-4941779597688921~2827645057` |
+| Banner | `ca-app-pub-4941779597688921/4620120750` |
+| Interstitial | `ca-app-pub-4941779597688921/7660896262` |
+| Rewarded | `ca-app-pub-4941779597688921/8674915833` |
 
-The supplied AdMob dashboard status for these three units was `0 active` / `0
-enabled`. The IDs are configured in code, but that status means delivery is not
-confirmed; enable/activate the units and verify the AdMob account before
-expecting live ads. The reported `app-ads.txt` seller-details mismatch also
-remains unresolved and should be checked separately.
+The new IDs have been copied into the app, but their serving/activation status
+has not been independently verified. Confirm each unit is active in the new
+AdMob account before expecting live delivery. The publisher line is updated in
+both the repository-root and Firebase Hosting `app-ads.txt`; verify the
+published domain and AdMob seller matching separately.
 
 ## Current app behavior
 
