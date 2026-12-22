@@ -20,6 +20,7 @@ import com.ultrahacker.heynoob.ads.GoogleBannerManager
 import com.ultrahacker.heynoob.ads.GoogleInterstitialManager
 import com.ultrahacker.heynoob.ads.GoogleRewardedManager
 import com.google.android.gms.ads.MobileAds
+import com.google.android.gms.ads.RequestConfiguration
 import com.ultrahacker.heynoob.remoteconfig.RemoteConfigManager
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.CoroutineScope
@@ -101,6 +102,17 @@ class HeyNoobApp : Application() {
         interstitialAds = GoogleInterstitialManager(this)
         bannerAds = GoogleBannerManager()
 
+        // The Play Store content rating is Everyone and the declared
+        // audience includes children. Apply the strictest ad content ceiling
+        // and child-directed treatment before any Google Mobile Ads request.
+        MobileAds.setRequestConfiguration(
+            RequestConfiguration.Builder()
+                .setMaxAdContentRating(RequestConfiguration.MAX_AD_CONTENT_RATING_G)
+                .setTagForChildDirectedTreatment(
+                    RequestConfiguration.TAG_FOR_CHILD_DIRECTED_TREATMENT_TRUE
+                )
+                .build()
+        )
         MobileAds.initialize(this) { status ->
             val adapters = status.adapterStatusMap.entries.joinToString { (name, state) ->
                 "$name=${state.initializationState}"

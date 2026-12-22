@@ -21,6 +21,19 @@ AdMob account before expecting live delivery. The publisher line is updated in
 both the repository-root and Firebase Hosting `app-ads.txt`; verify the
 published domain and AdMob seller matching separately.
 
+## Child audience and ad content rating
+
+The Play Store rating is reported as Everyone and the declared audience
+includes children. Before initializing Google Mobile Ads, the app caps ad
+content at G and sets the child-directed request tag to true on all ad requests.
+This conservative setting applies child-directed treatment to older users too,
+unless age-aware ad handling is added later. Keep the Play Console content
+rating and target-audience declarations accurate, use a Google Mobile Ads SDK
+version approved for the Families policy,
+and review AdMob blocking controls/creative reports. The request cap reduces
+higher-rated inventory but cannot by itself guarantee every served creative is
+appropriate or resolve an account-side policy finding.
+
 ## Current app behavior
 
 - Google Mobile Ads is initialized from `HeyNoobApp`; rewarded and interstitial
